@@ -3,16 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dino Craft — 3D Baskı, Charm & Cosplay Prop Vitrini</title>
-  <!-- Tailwind CSS -->
+  <title>Dino Craft — 3D Baskı Anahtarlık, Charm & Cosplay Prop Vitrini</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* Global box-sizing & overflow protection for narrow mobile viewports */
+    :root {
+      --bg-page: #0B1912;
+      --bg-surface: #12261C;
+      --bg-surface-hover: #193527;
+      --bg-card-inner: #0E2017;
+      --accent: #22C55E;
+      --accent-hover: #16A34A;
+      --accent-soft: #14532D;
+      --ink: #ECFDF5;
+      --muted: #A7F3D0;
+      --border-strong: #22C55E;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -20,337 +30,133 @@
     html, body {
       max-width: 100%;
       overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
     }
 
-    /* Base Font Setup */
-    body {
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.35s ease, color 0.35s ease;
+    /* Koyu Zemin Üzerinde Net Görünür Chibi Dinozor, Isırık ve Pati Deseni */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='rotate(-12 90 90)' fill='none' stroke='%234ADE80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Chibi T-Rex --%3E%3Cg transform='translate(14, 18) scale(1.05)'%3E%3Cpath d='M12 36 C12 22, 22 14, 34 14 L46 14 C52 14, 56 18, 56 23 L56 27 L42 27 L42 38 C42 44, 37 49, 30 49 L22 49 L22 55 L15 55 L15 48 L12 43 Z' fill='%23166534'/%3E%3Ccircle cx='42' cy='19' r='2.2' fill='%23ECFDF5' stroke='none'/%3E%3Cpath d='M12 38 L2 33 L8 42' fill='%23166534'/%3E%3C/g%3E%3C!-- Isirik Izi (Chomp Bite) --%3E%3Cg transform='translate(106, 20) rotate(14)'%3E%3Cpath d='M6 22 C16 6, 40 6, 50 22' stroke-width='3'/%3E%3Cpath d='M12 16 L16 24 L21 14 L28 24 L35 14 L40 24 L44 16' fill='%234ADE80' stroke='%230B1912' stroke-width='1.5'/%3E%3Cpath d='M8 34 C18 46, 38 46, 48 34' stroke-width='3'/%3E%3Cpath d='M15 39 L19 32 L25 40 L31 32 L37 40 L41 33' fill='%234ADE80' stroke='%230B1912' stroke-width='1.5'/%3E%3C/g%3E%3C!-- Dino Pati Izi 1 --%3E%3Cg transform='translate(98, 96) rotate(-18) scale(1.05)' fill='%2322C55E' stroke='none'%3E%3Cellipse cx='18' cy='24' rx='9' ry='8'/%3E%3Ccircle cx='8' cy='10' r='4'/%3E%3Ccircle cx='18' cy='7' r='4.2'/%3E%3Ccircle cx='28' cy='10' r='4'/%3E%3C/g%3E%3C!-- Dino Pati Izi 2 --%3E%3Cg transform='translate(24, 112) rotate(16) scale(0.85)' fill='%2386EFAC' stroke='none'%3E%3Cellipse cx='18' cy='24' rx='9' ry='8'/%3E%3Ccircle cx='8' cy='10' r='4'/%3E%3Ccircle cx='18' cy='7' r='4.2'/%3E%3Ccircle cx='28' cy='10' r='4'/%3E%3C/g%3E%3C!-- Mini Yildiz / Kivilcim --%3E%3Cpath d='M78 78 L81 86 L89 89 L81 92 L78 100 L75 92 L67 89 L75 86 Z' fill='%234ADE80' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
     }
+
     h1, h2, h3, .brand-font {
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Prevent long titles/links from breaking flex or grid layouts */
     .surface-card,
-    .product-card,
-    .product-card > *,
-    main section > *,
+    .collection-card,
+    .store-card,
     .grid > * {
       min-width: 0;
       max-width: 100%;
     }
 
-    .surface-card h2,
-    .surface-card h3,
-    .surface-card p,
-    .product-card h3,
-    .product-card p,
-    .theme-badge,
-    a,
-    button {
-      overflow-wrap: anywhere;
-      word-break: break-word;
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #050C08;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    /* Fluid product grid that never overflows 320px-390px screens */
-    #product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-      gap: 1.5rem;
+    .surface-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 #22C55E;
+      background-color: var(--bg-surface-hover);
     }
 
-    /* Prevent iOS auto-zoom on form inputs and ensure comfortable modal height */
+    .btn-primary {
+      background-color: var(--accent);
+      color: #052E16;
+      border: 2.5px solid #ECFDF5;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #050C08;
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #4ADE80;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #050C08;
+    }
+
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #050C08;
+    }
+
+    .btn-outline {
+      background-color: #12261C;
+      color: #ECFDF5;
+      border: 2.5px solid #4ADE80;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #050C08;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: #166534;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #050C08;
+    }
+
+    .btn-outline:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #050C08;
+    }
+
+    .pill-badge {
+      background-color: #14532D;
+      color: #DCFCE7;
+      border: 2px solid #4ADE80;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
     @media (max-width: 640px) {
       input, select, textarea {
         font-size: 16px !important;
       }
     }
 
-    #product-modal > div {
-      max-height: 90dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    @keyframes dinoBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .mascot-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: dinoBlink 4.2s infinite;
     }
 
-    /* Subtle active tap feedback on touch buttons */
-    .btn-primary:active,
-    .btn-outline:active,
-    .filter-btn:active {
-      transform: scale(0.97);
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .mascot-tail {
+      transform-origin: 95px 148px;
+      animation: tailWag 2.6s ease-in-out infinite;
     }
 
-    /* =========================================
-       THEME VARIABLES (60-30-10 Color Theory)
-       ========================================= */
-    :root,
-    [data-theme="paper-mint"] {
-      --bg-page: #F7F6F0;
-      --bg-surface: #ECECE4;
-      --bg-surface-hover: #E3E4DA;
-      --bg-header: rgba(247, 246, 240, 0.90);
-      --border-color: #18181B;
-      --text-main: #18181B;
-      --text-muted: #52525B;
-      --accent-primary: #16A34A;
-      --accent-primary-hover: #15803D;
-      --accent-secondary: #15803D;
-      --accent-text: #FFFFFF;
-      --badge-bg: rgba(22, 163, 74, 0.14);
-      --badge-text: #166534;
-      --border-width: 1.5px;
-      --card-radius: 16px;
-      --hero-glow: radial-gradient(circle at 18% 18%, rgba(22, 163, 74, 0.14), transparent 45%),
-                   radial-gradient(circle at 82% 14%, rgba(24, 24, 27, 0.06), transparent 42%);
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.6s ease-in-out infinite;
     }
 
-    [data-theme="warm-studio"] {
-      --bg-page: #FAF5EE;
-      --bg-surface: #F1E7D8;
-      --bg-surface-hover: #E8DAC7;
-      --bg-header: rgba(250, 245, 238, 0.92);
-      --border-color: #271E19;
-      --text-main: #271E19;
-      --text-muted: #6B5B4E;
-      --accent-primary: #EA580C;
-      --accent-primary-hover: #C2410C;
-      --accent-secondary: #D97706;
-      --accent-text: #FFFFFF;
-      --badge-bg: rgba(234, 88, 12, 0.14);
-      --badge-text: #9A3412;
-      --border-width: 1.5px;
-      --card-radius: 16px;
-      --hero-glow: radial-gradient(circle at 15% 20%, rgba(234, 88, 12, 0.13), transparent 45%),
-                   radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.12), transparent 42%);
-    }
-
-    [data-theme="ice-coral"] {
-      --bg-page: #F1F6FA;
-      --bg-surface: #FFFFFF;
-      --bg-surface-hover: #E6EFF6;
-      --bg-header: rgba(241, 246, 250, 0.92);
-      --border-color: #0F172A;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --accent-primary: #E11D48;
-      --accent-primary-hover: #BE123C;
-      --accent-secondary: #2563EB;
-      --accent-text: #FFFFFF;
-      --badge-bg: rgba(225, 29, 72, 0.12);
-      --badge-text: #9F1239;
-      --border-width: 1.5px;
-      --card-radius: 16px;
-      --hero-glow: radial-gradient(circle at 18% 20%, rgba(225, 29, 72, 0.11), transparent 45%),
-                   radial-gradient(circle at 84% 16%, rgba(37, 99, 235, 0.12), transparent 42%);
-    }
-
-    [data-theme="dark-archive"] {
-      --bg-page: #0E1512;
-      --bg-surface: #17221D;
-      --bg-surface-hover: #203028;
-      --bg-header: rgba(14, 21, 18, 0.92);
-      --border-color: #F4F7F2;
-      --text-main: #F4F7F2;
-      --text-muted: #A7B8AF;
-      --accent-primary: #A3E635;
-      --accent-primary-hover: #84CC16;
-      --accent-secondary: #34D399;
-      --accent-text: #0E1512;
-      --badge-bg: rgba(163, 230, 53, 0.16);
-      --badge-text: #BEF264;
-      --border-width: 1.5px;
-      --card-radius: 16px;
-      --hero-glow: radial-gradient(circle at 18% 20%, rgba(163, 230, 53, 0.14), transparent 45%),
-                   radial-gradient(circle at 82% 16%, rgba(52, 211, 153, 0.12), transparent 42%);
-    }
-
-    /* Utility bindings to CSS variables */
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-    }
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: var(--border-width) solid var(--border-color);
-      border-radius: var(--card-radius);
-      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.25s ease, box-shadow 0.22s ease;
-    }
-    .surface-card:hover {
-      border-color: var(--accent-primary);
-      transform: translateY(-3px);
-    }
-    body.flat-contour .surface-card,
-    body.flat-contour .surface-card:hover {
-      box-shadow: 4px 4px 0px var(--border-color);
-      border-width: max(2px, var(--border-width));
-    }
-    body.flat-contour .btn-primary,
-    body.flat-contour .btn-outline,
-    body.flat-contour .filter-btn {
-      box-shadow: 3px 3px 0px var(--border-color);
-    }
-    .themed-header {
-      background-color: var(--bg-header);
-      border-bottom: var(--border-width) solid var(--border-color);
-      backdrop-filter: blur(12px);
-    }
-    .themed-border {
-      border-color: var(--border-color);
-      border-width: var(--border-width);
-    }
-    .text-muted {
-      color: var(--text-muted);
-    }
-    .btn-primary {
-      background-color: var(--accent-primary);
-      color: var(--accent-text);
-      border: var(--border-width) solid var(--border-color);
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-    .btn-primary:hover {
-      background-color: var(--accent-primary-hover);
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      background-color: transparent;
-      border: var(--border-width) solid var(--border-color);
-      color: var(--text-main);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .btn-outline:hover {
-      border-color: var(--accent-primary);
-      background-color: var(--bg-surface-hover);
-    }
-    .theme-badge {
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid color-mix(in srgb, var(--border-color) 28%, transparent);
-    }
-    .accent-text {
-      color: var(--accent-primary);
-    }
-    .accent-secondary-text {
-      color: var(--accent-secondary);
-    }
-    .hero-bg {
-      background-image: var(--hero-glow);
-    }
-    .tab-active {
-      background-color: var(--accent-primary);
-      color: var(--accent-text);
-      border-color: var(--border-color);
-    }
-    .theme-pill-active {
-      box-shadow: 0 0 0 2px var(--accent-primary);
-    }
-
-    /* Color Studio Drawer */
-    #color-studio-drawer {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #color-studio-drawer.is-closed {
-      transform: translateX(100%);
-    }
-
-    /* Smooth modal & toast animations */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.24s ease-out forwards;
-    }
-
-    /* =========================================
-       RICH STOREFRONT ANIMATIONS
-       ========================================= */
-    /* Floating ambient background particles */
-    @keyframes floatDust {
-      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.22; }
-      50% { transform: translateY(-28px) rotate(18deg); opacity: 0.55; }
-    }
-    .ambient-dust {
-      position: fixed;
-      border-radius: 30%;
-      pointer-events: none;
-      z-index: 0;
-      animation: floatDust linear infinite;
-    }
-
-    /* Scroll reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Glossy shine sweep + subtle 3D lift on cards */
-    .product-card {
-      position: relative;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .product-card::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -80%;
-      width: 55%;
-      height: 200%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.08) 48%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.08) 52%,
-        transparent 100%
-      );
-      transform: rotate(16deg);
-      transition: left 0.65s ease;
-      pointer-events: none;
-    }
-    .product-card:hover::after {
-      left: 135%;
-    }
-
-    /* Lively pulse on hero badge */
-    @keyframes badgePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-    .badge-pulse {
-      animation: badgePulse 2.8s ease-in-out infinite;
-    }
-
-    /* Button hover ripple sheen */
-    .btn-primary {
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-primary::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
-      opacity: 0;
-      transform: scale(0.6);
-      transition: opacity 0.25s ease, transform 0.35s ease;
-      pointer-events: none;
-    }
-    .btn-primary:hover::before {
-      opacity: 1;
-      transform: scale(1.35);
-    }
-
-    /* =========================================
-       CUSTOM INTERACTIVE DINOSAUR CURSOR
-       ========================================= */
     @media (hover: hover) and (pointer: fine) {
       body.dino-cursor-active,
       body.dino-cursor-active a,
@@ -362,15 +168,10 @@
       }
     }
 
-    /* Completely hide custom cursor & toggle on touch/coarse-pointer devices */
     @media (hover: none), (pointer: coarse) {
       #dino-cursor,
       #dino-toggle-btn {
         display: none !important;
-      }
-
-      .product-card {
-        transform: none !important;
       }
     }
 
@@ -378,14 +179,12 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       pointer-events: none;
       z-index: 9999;
       transform: translate(-50%, -50%);
-      will-change: transform;
       display: none;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
     }
     body.dino-cursor-active #dino-cursor {
       display: block;
@@ -394,16 +193,14 @@
     #dino-flip {
       width: 100%;
       height: 100%;
-      transform-origin: center;
       transition: transform 0.14s ease-out;
     }
     #dino-cursor.is-flipped #dino-flip {
       transform: scaleX(-1);
     }
 
-    /* Jaw animation */
     #dino-jaw {
-      transform-origin: 18px 25px;
+      transform-origin: 18px 26px;
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes dinoChompHover {
@@ -424,16 +221,16 @@
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Click burst particles & CHOMP pop */
     @keyframes confettiBurst {
       0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
       100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot)); opacity: 0; }
     }
     .dino-particle {
       position: fixed;
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
+      border: 1.5px solid #052E16;
       pointer-events: none;
       z-index: 9998;
       animation: confettiBurst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -450,263 +247,75 @@
       z-index: 9998;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.04em;
-      color: var(--accent-secondary);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      color: #4ADE80;
+      -webkit-text-stroke: 0.7px #052E16;
       animation: chompPop 0.65s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body data-theme="paper-mint" class="dino-cursor-active min-h-screen antialiased overflow-x-hidden">
+<body class="dino-cursor-active min-h-screen antialiased">
 
-  <!-- Ambient floating background particles container -->
-  <div id="ambient-bg" aria-hidden="true"></div>
-
-  <!-- Custom Interactive Dinosaur Cursor -->
   <div id="dino-cursor" aria-hidden="true">
     <div id="dino-flip">
       <svg id="dino-svg" viewBox="0 0 48 48" class="w-12 h-12" fill="none">
-        <!-- Upper Head -->
-        <path d="M10 22 C10 11, 21 8, 33 10 C39 11, 42 15, 42 20 L25 22 L10 25 Z"
-              fill="var(--accent-primary)" stroke="var(--text-main)" stroke-width="2" stroke-linejoin="round"/>
-        <!-- Spikes -->
-        <path d="M14 14 L11 8 L18 11 Z" fill="var(--accent-secondary)"/>
-        <path d="M22 10 L21 5 L27 9 Z" fill="var(--accent-secondary)"/>
-        <!-- Eye -->
-        <circle cx="30" cy="15" r="2.8" fill="#ffffff"/>
-        <circle cx="31" cy="15" r="1.4" fill="#0f172a"/>
-        <!-- Nostril -->
-        <circle cx="38" cy="16.5" r="1" fill="var(--accent-text)"/>
-        <!-- Upper Teeth -->
-        <path d="M28 21.5 L30 25 L32 21.2 L34.5 24.5 L37 20.8 L39.5 24 L41 20"
-              fill="#ffffff" stroke="none"/>
-        <!-- Animated Lower Jaw -->
+        <path d="M9 22 C9 10, 21 7, 34 9.5 C40 10.5, 43 15, 43 20.5 L25 22 L9 25 Z"
+              fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M13 14 L10 7.5 L18 11 Z" fill="#15803D" stroke="#052E16" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M22 10 L21 4.5 L27 9 Z" fill="#15803D" stroke="#052E16" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="30" cy="15" r="3.2" fill="#FFFFFF" stroke="#052E16" stroke-width="1.6"/>
+        <circle cx="31.2" cy="15" r="1.5" fill="#052E16"/>
+        <circle cx="36" cy="18.5" r="1.6" fill="#86EFAC"/>
+        <path d="M28 21.5 L30.2 25 L32.2 21.2 L34.8 24.5 L37.2 20.8 L39.8 24 L41.2 20"
+              fill="#FFFFFF" stroke="#052E16" stroke-width="1.2" stroke-linejoin="round"/>
         <g id="dino-jaw">
-          <path d="M18 25 L40 25 C39 30, 34 33, 25 32 L17 29 Z"
-                fill="var(--accent-primary)" stroke="var(--text-main)" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Lower Teeth -->
-          <path d="M26 25.5 L28 22.5 L30 25.5 L33 22.8 L35 25.5" fill="#ffffff"/>
+          <path d="M18 25.5 L40.5 25.5 C39.5 31, 34 34, 25 32.5 L17 29.5 Z"
+                fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M26 26 L28 23 L30.2 26 L33.2 23.2 L35.2 26" fill="#FFFFFF" stroke="#052E16" stroke-width="1.1"/>
         </g>
-        <!-- Neck stub -->
-        <path d="M10 24 L16 39 L26 37 L22 29" fill="var(--accent-primary)" stroke="var(--text-main)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M10 24 L16 39 L26 37 L22 29" fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
       </svg>
     </div>
   </div>
 
-  <!-- =========================================
-       LIVE THEME SWITCHER BAR (Top Preview Bar)
-       ========================================= -->
-  <div class="w-full border-b themed-border py-2.5 px-4" style="background-color: var(--bg-surface);">
-    <div class="max-w-6xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-2.5 text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-medium text-muted">
-        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background-color: var(--accent-primary);"></span>
-        <span>60-30-10 Renk Teorisi Önizleme:</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Renk teması seçici">
-        <button type="button" data-set-theme="paper-mint"
-          class="theme-btn theme-pill-active inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-medium transition cursor-pointer"
-          style="background-color: #F7F6F0; color: #18181B; border-color: #18181B;">
-          <span class="w-3 h-3 rounded-full bg-green-600 border border-zinc-900"></span>
-          Açık Kâğıt & Dino Nane
-        </button>
-        <button type="button" data-set-theme="warm-studio"
-          class="theme-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-medium transition cursor-pointer"
-          style="background-color: #FAF5EE; color: #271E19; border-color: #271E19;">
-          <span class="w-3 h-3 rounded-full bg-orange-600 border border-stone-900"></span>
-          Sıcak Stüdyo & Mandalin
-        </button>
-        <button type="button" data-set-theme="ice-coral"
-          class="theme-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-medium transition cursor-pointer"
-          style="background-color: #F1F6FA; color: #0F172A; border-color: #0F172A;">
-          <span class="w-3 h-3 rounded-full bg-rose-600 border border-slate-900"></span>
-          Buz Mavisi & Mercan
-        </button>
-        <button type="button" data-set-theme="dark-archive"
-          class="theme-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-medium transition cursor-pointer"
-          style="background-color: #0E1512; color: #F4F7F2; border-color: #F4F7F2;">
-          <span class="w-3 h-3 rounded-full bg-lime-400 border border-stone-100"></span>
-          Koyu Arşiv & Limon
-        </button>
-
-        <!-- Open Color & Layout Studio -->
-        <button type="button" id="open-studio-btn"
-          class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer">
-          <span>🎨</span>
-          <span>Renk Stüdyosu</span>
-        </button>
-
-        <!-- Dino Cursor Toggle -->
-        <button type="button" id="dino-toggle-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border themed-border font-semibold transition cursor-pointer"
-          style="background-color: var(--badge-bg); color: var(--badge-text);"
-          title="Özel dinozor imlecini aç/kapat">
-          <span>🦖</span>
-          <span id="dino-toggle-label">Dino İmleç: Açık</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================
-       LIVE COLOR & LAYOUT STUDIO DRAWER
-       ========================================= -->
-  <aside id="color-studio-drawer" class="is-closed fixed top-0 right-0 z-50 h-dvh w-full max-w-md border-l themed-border overflow-y-auto p-5 sm:p-6 shadow-2xl"
-    style="background-color: var(--bg-page);" aria-label="Canlı Renk ve Düzen Stüdyosu">
-    <div class="flex items-start justify-between gap-3 pb-4 border-b themed-border">
-      <div>
-        <span class="theme-badge text-[11px] font-semibold px-2.5 py-0.5 rounded-full">60-30-10 Kuralı</span>
-        <h2 class="brand-font text-xl font-bold mt-1">Renk & Düzen Stüdyosu</h2>
-        <p class="text-xs text-muted mt-0.5">Her değişiklik önizlemeye anında yansır.</p>
-      </div>
-      <button type="button" id="close-studio-btn" aria-label="Stüdyoyu kapat"
-        class="btn-outline w-9 h-9 rounded-xl flex items-center justify-center font-bold cursor-pointer shrink-0">
-        ✕
-      </button>
-    </div>
-
-    <!-- Live 60-30-10 Ratio Bar -->
-    <div class="mt-5 space-y-2">
-      <div class="flex items-center justify-between text-xs font-semibold">
-        <span>60-30-10 Oran Çubuğu</span>
-        <span class="text-muted">Zemin / Yüzey / Vurgu</span>
-      </div>
-      <div class="h-5 w-full rounded-xl overflow-hidden flex border themed-border">
-        <div id="ratio-bar-bg" class="h-full" style="width: 60%; background-color: var(--bg-page);"></div>
-        <div id="ratio-bar-surface" class="h-full border-l themed-border" style="width: 30%; background-color: var(--bg-surface);"></div>
-        <div id="ratio-bar-accent" class="h-full border-l themed-border" style="width: 10%; background-color: var(--accent-primary);"></div>
-      </div>
-    </div>
-
-    <!-- Contrast Indicator -->
-    <div id="contrast-box" class="mt-4 rounded-2xl p-3.5 border themed-border text-xs space-y-1.5"
-      style="background-color: var(--bg-surface);">
-      <div class="flex items-center justify-between font-semibold">
-        <span>Kontrast Göstergesi (Metin / Zemin)</span>
-        <span id="contrast-ratio-badge" class="px-2 py-0.5 rounded-full font-bold theme-badge">14.2:1 • AAA</span>
-      </div>
-      <p id="contrast-warning" class="text-muted leading-relaxed">
-        Okunabilirlik dengeli. Vurgu butonu kontrastı da kontrol ediliyor.
-      </p>
-    </div>
-
-    <!-- Color Pickers -->
-    <div class="mt-5 space-y-3.5">
-      <div class="flex items-center justify-between gap-3">
-        <label for="picker-bg" class="text-xs font-semibold">Zemin (60%)</label>
-        <div class="flex items-center gap-2">
-          <span id="hex-bg" class="font-mono text-xs text-muted uppercase">#F7F6F0</span>
-          <input id="picker-bg" type="color" value="#F7F6F0" class="w-10 h-9 rounded-lg border themed-border cursor-pointer bg-transparent" />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <label for="picker-surface" class="text-xs font-semibold">Yüzey / Kart (30%)</label>
-        <div class="flex items-center gap-2">
-          <span id="hex-surface" class="font-mono text-xs text-muted uppercase">#ECECE4</span>
-          <input id="picker-surface" type="color" value="#ECECE4" class="w-10 h-9 rounded-lg border themed-border cursor-pointer bg-transparent" />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <label for="picker-accent" class="text-xs font-semibold">Vurgu / CTA (10%)</label>
-        <div class="flex items-center gap-2">
-          <span id="hex-accent" class="font-mono text-xs text-muted uppercase">#16A34A</span>
-          <input id="picker-accent" type="color" value="#16A34A" class="w-10 h-9 rounded-lg border themed-border cursor-pointer bg-transparent" />
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-3">
-        <label for="picker-ink" class="text-xs font-semibold">Kontur / Metin</label>
-        <div class="flex items-center gap-2">
-          <span id="hex-ink" class="font-mono text-xs text-muted uppercase">#18181B</span>
-          <input id="picker-ink" type="color" value="#18181B" class="w-10 h-9 rounded-lg border themed-border cursor-pointer bg-transparent" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Sliders & Flat Contour Toggle -->
-    <div class="mt-6 pt-5 border-t themed-border space-y-4">
-      <div>
-        <div class="flex justify-between text-xs font-semibold mb-1.5">
-          <label for="slider-border">Kontur Kalınlığı</label>
-          <span id="val-border" class="font-mono">1.5px</span>
-        </div>
-        <input id="slider-border" type="range" min="1" max="4" step="0.5" value="1.5" class="w-full accent-[var(--accent-primary)] cursor-pointer" />
-      </div>
-
-      <div>
-        <div class="flex justify-between text-xs font-semibold mb-1.5">
-          <label for="slider-radius">Kart Köşe Yuvarlaklığı</label>
-          <span id="val-radius" class="font-mono">16px</span>
-        </div>
-        <input id="slider-radius" type="range" min="4" max="32" step="2" value="16" class="w-full accent-[var(--accent-primary)] cursor-pointer" />
-      </div>
-
-      <div>
-        <div class="flex justify-between text-xs font-semibold mb-1.5">
-          <label for="slider-particles">Arka Plan Parçacık Yoğunluğu</label>
-          <span id="val-particles" class="font-mono">14</span>
-        </div>
-        <input id="slider-particles" type="range" min="0" max="32" step="2" value="14" class="w-full accent-[var(--accent-primary)] cursor-pointer" />
-      </div>
-
-      <label class="flex items-center justify-between gap-3 p-3 rounded-2xl border themed-border cursor-pointer"
-        style="background-color: var(--bg-surface);">
-        <div>
-          <div class="text-xs font-semibold">Kalın Çerçeve Modu (2px Flat-Contour)</div>
-          <div class="text-[11px] text-muted">Gölge yerine net 3D baskı konturu kullan</div>
-        </div>
-        <input id="toggle-flat-contour" type="checkbox" class="w-5 h-5 accent-[var(--accent-primary)] cursor-pointer" />
-      </label>
-    </div>
-
-    <!-- Studio Actions -->
-    <div class="mt-6 pt-5 border-t themed-border grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      <button type="button" id="copy-css-vars-btn" class="btn-primary py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
-        CSS Değişkenlerini Kopyala
-      </button>
-      <button type="button" id="reset-studio-btn" class="btn-outline py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
-        Varsayılana Dön
-      </button>
-    </div>
-  </aside>
-
-  <!-- =========================================
-       HEADER / NAVIGATION
-       ========================================= -->
-  <header class="sticky top-0 z-40 themed-header">
+  <header class="sticky top-0 z-40 border-b-[3px] border-[#22C55E]" style="background-color: rgba(11, 25, 18, 0.92); backdrop-filter: blur(10px);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Logo & İzmir Badge -->
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background-color: var(--accent-primary); color: var(--accent-text);">
-          <!-- Simple geometric Dino Craft SVG Icon -->
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center border-[2.5px] border-[#ECFDF5]" style="background-color: var(--accent); box-shadow: 3px 3px 0 #050C08;">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 17c0-5 3-9 8-9 2.5 0 4.5 1 5.5 2.5L21 9v4l-2 1v5h-3v-3h-4v3H9v-2H5z"/>
-            <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="11" r="1" fill="#052E16" stroke="none"/>
           </svg>
         </div>
-        <div class="flex flex-col leading-tight">
-          <span class="brand-font text-lg sm:text-xl font-bold tracking-tight">Dino Craft</span>
-          <span class="text-[11px] font-medium text-muted flex items-center gap-1">
-            <span>İzmir, Türkiye</span>
-            <span aria-hidden="true">•</span>
-            <span class="accent-text font-semibold">3D Üretim</span>
-          </span>
+        <div class="leading-tight">
+          <div class="brand-font text-lg sm:text-xl font-bold tracking-tight text-[#ECFDF5]">Dino Craft</div>
+          <div class="text-[11px] font-bold text-[#86EFAC]">İzmir Atölyesi • 3D Baskı</div>
         </div>
       </a>
 
-      <!-- Anchor Navigation (Desktop) -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted" aria-label="Ana menü">
-        <a href="#koleksiyonlar" class="hover:opacity-100 transition hover:underline underline-offset-4">Koleksiyonlar</a>
-        <a href="#ozel-siparis" class="hover:opacity-100 transition hover:underline underline-offset-4">Özel Sipariş</a>
-        <a href="#hakkimizda" class="hover:opacity-100 transition hover:underline underline-offset-4">Hakkımızda</a>
-        <a href="#satis-kanallari" class="hover:opacity-100 transition hover:underline underline-offset-4">Satış Kanalları</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-[#ECFDF5]" aria-label="Ana menü">
+        <a href="#koleksiyonlar" class="hover:text-[#4ADE80] transition">Koleksiyonlar</a>
+        <a href="#magazalar" class="hover:text-[#4ADE80] transition">Mağazalar</a>
+        <a href="#ozel-siparis" class="hover:text-[#4ADE80] transition">Özel Sipariş</a>
       </nav>
 
-      <!-- Header Action Button -->
-      <div class="flex items-center gap-2">
-        <a href="#satis-kanallari" class="btn-primary text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-xl whitespace-nowrap">
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="dino-toggle-btn"
+                class="pill-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap"
+                title="Dinozor imlecini aç/kapat">
+          <span>🦖</span>
+          <span id="dino-toggle-label">Dino İmleç: Açık</span>
+        </button>
+        <a href="#magazalar" class="btn-primary text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
           Mağazaya Git
         </a>
       </div>
@@ -714,103 +323,84 @@
   </header>
 
   <main id="top">
-    <!-- =========================================
-         HERO SECTION
-         ========================================= -->
-    <section class="hero-bg relative overflow-hidden border-b themed-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Copy -->
+    <section class="border-b-[3px] border-[#22C55E]" style="background: radial-gradient(circle at 80% 24%, rgba(34, 197, 94, 0.2), transparent 48%), transparent;">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <div class="badge-pulse inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold theme-badge">
+            <div class="pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm">
               <span>✨</span>
               <span>4 Renkli Solid-Block Baskı & UV Reçine</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.12]">
-              İzmir’den 3D Baskı <span class="accent-text">Anahtarlık, Charm</span> & Cosplay Prop
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.1] text-[#ECFDF5]">
+              Hayalindeki <span style="color: #4ADE80;">3D Baskıları</span> Gerçeğe Dönüştür
             </h1>
 
-            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-              Özel tasarım <strong>4 renkli katı blok 3D baskılar</strong>, parlak <strong>UV reçine</strong> yüzey kaplaması ve giyilebilir <strong>LED’li cosplay prop</strong>’ları ile hayalindeki karakterleri elinde taşı.
+            <p class="text-base sm:text-lg font-medium text-[#A7F3D0] leading-relaxed max-w-xl">
+              Anahtarlıklar, anime charm’ları ve cosplay prop tasarımları İzmir atölyemizden özenle hazırlanıp kapına gelsin.
             </p>
 
-            <!-- Primary CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="https://dolap.com" target="_blank" rel="noopener noreferrer"
-                class="btn-primary inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-                  <path d="M3 6h18"/>
-                  <path d="M16 10a4 4 0 0 1-8 0"/>
-                </svg>
-                Dolap’ta İncele (@dinocraft)
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#koleksiyonlar" class="btn-primary px-5 py-3 text-sm sm:text-base">
+                Koleksiyonları Gör →
               </a>
-
-              <a href="https://shopier.com" target="_blank" rel="noopener noreferrer"
-                class="btn-outline inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm sm:text-base">
-                <svg class="w-5 h-5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2"/>
-                  <line x1="2" y1="10" x2="22" y2="10"/>
-                </svg>
-                Shopier Mağaza
+              <a href="https://dolap.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
+                Dolap (@dinocraft)
               </a>
-
-              <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer"
-                class="btn-outline inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm sm:text-base">
-                <svg class="w-5 h-5 accent-secondary-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
-                </svg>
+              <a href="https://shopier.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
+                Shopier
+              </a>
+              <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
                 Gardrops
               </a>
             </div>
-
-            <!-- Trust Stats -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t themed-border max-w-lg">
-              <div>
-                <div class="brand-font text-xl sm:text-2xl font-bold">0.4 mm</div>
-                <div class="text-xs text-muted mt-0.5">Hassas Katman</div>
-              </div>
-              <div>
-                <div class="brand-font text-xl sm:text-2xl font-bold">4 Renk</div>
-                <div class="text-xs text-muted mt-0.5">Solid-Block Baskı</div>
-              </div>
-              <div>
-                <div class="brand-font text-xl sm:text-2xl font-bold">İzmir</div>
-                <div class="text-xs text-muted mt-0.5">Hızlı Kargolama</div>
-              </div>
-            </div>
           </div>
 
-          <!-- Right Visual Showcase Card -->
           <div class="lg:col-span-5">
-            <div class="surface-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-              <div class="flex items-center justify-between mb-6">
-                <span class="theme-badge text-xs font-semibold px-3 py-1 rounded-full">Öne Çıkan Atölye İşi</span>
-                <span class="text-xs text-muted font-medium">@dinocraft</span>
+            <div class="surface-card p-6 sm:p-8 relative">
+              <div class="pill-badge absolute -top-3.5 right-5 px-3.5 py-1 text-xs rotate-3" style="background-color: #22C55E; color: #052E16; border-color: #ECFDF5; box-shadow: 3px 3px 0 #050C08;">
+                İzmir Atölyesi ✦
               </div>
 
-              <!-- Stylized Product Vector Illustration -->
-              <div class="aspect-square rounded-2xl flex flex-col items-center justify-center p-6 border themed-border relative" style="background-color: var(--bg-page);">
-                <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl flex items-center justify-center shadow-lg rotate-3 transition-transform hover:rotate-0" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
-                  <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 64 64" fill="none" stroke="var(--accent-text)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="32" cy="14" r="6"/>
-                    <path d="M32 20v6"/>
-                    <rect x="16" y="26" width="32" height="28" rx="9"/>
-                    <path d="M25 38l5 5 10-10"/>
-                  </svg>
-                </div>
-                <div class="mt-6 text-center">
-                  <h3 class="font-bold text-lg">UV Reçine Parlak Charm</h3>
-                  <p class="text-xs text-muted mt-1">Anime & Oyun Karakter Serisi • Çift Yönlü Baskı</p>
-                </div>
-              </div>
+              <div class="rounded-2xl border-[2.5px] border-[#4ADE80] p-6 flex flex-col items-center justify-center" style="background-color: var(--bg-card-inner);">
+                <svg viewBox="0 0 220 200" class="w-52 sm:w-60 h-auto float-soft" fill="none" aria-label="Dino Craft Chibi T-Rex Maskotu">
+                  <ellipse cx="112" cy="182" rx="54" ry="8" fill="#000000" opacity="0.45"/>
+                  <g class="mascot-tail">
+                    <path d="M96 146 C64 150, 42 138, 34 122 C44 124, 56 126, 70 124 C84 122, 92 126, 98 134 Z"
+                          fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  </g>
+                  <path d="M96 90 L86 84 L96 76" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 110 L82 104 L94 96" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 128 L83 123 L95 116" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <rect x="92" y="148" width="22" height="30" rx="10" fill="#22C55E" stroke="#052E16" stroke-width="5"/>
+                  <rect x="122" y="148" width="22" height="30" rx="10" fill="#22C55E" stroke="#052E16" stroke-width="5"/>
+                  <path d="M98 176 L98 171 M106 176 L106 171 M128 176 L128 171 M136 176 L136 171" stroke="#ECFDF5" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M90 100 C88 136, 98 160, 124 160 C150 160, 158 138, 152 102 Z"
+                        fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="133" cy="134" rx="18" ry="22" fill="#DCFCE7" stroke="#052E16" stroke-width="3.5"/>
+                  <path d="M148 118 L166 112" stroke="#052E16" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M148 118 L166 112" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="170" cy="122" r="7" fill="none" stroke="#ECFDF5" stroke-width="3.5"/>
+                  <rect x="163" y="131" width="14" height="18" rx="5" fill="#22C55E" stroke="#ECFDF5" stroke-width="3"/>
+                  <circle cx="172" cy="138" r="2" fill="#ECFDF5"/>
+                  <path d="M84 68 C84 36, 114 22, 148 26 C174 29, 186 46, 184 66 C182 86, 162 94, 134 94 C102 94, 84 86, 84 68 Z"
+                        fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M108 29 L104 16 L118 25" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M128 25 L127 12 L139 24" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <g class="mascot-eye">
+                    <circle cx="136" cy="54" r="10" fill="#FFFFFF" stroke="#052E16" stroke-width="3.5"/>
+                    <circle cx="139" cy="54" r="4.8" fill="#052E16"/>
+                    <circle cx="136" cy="51" r="2" fill="#FFFFFF"/>
+                  </g>
+                  <ellipse cx="122" cy="68" rx="6" ry="3.5" fill="#86EFAC"/>
+                  <path d="M150 74 Q166 78 176 68" stroke="#052E16" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <circle cx="169" cy="52" r="2.2" fill="#052E16"/>
+                </svg>
 
-              <div class="mt-5 flex items-center justify-between gap-3 text-sm">
-                <span class="text-muted">Tüm satışlar güvenli platformlardan</span>
-                <a href="#koleksiyonlar" class="accent-text font-semibold hover:underline underline-offset-4 whitespace-nowrap">
-                  Koleksiyonu Gör →
-                </a>
+                <div class="mt-3 text-center">
+                  <div class="brand-font font-bold text-lg text-[#ECFDF5]">Chibi T-Rex Maskot</div>
+                  <div class="text-xs font-bold text-[#86EFAC] mt-0.5">4 Renk • Kalın Kontur • CHOMP! İmleç</div>
+                </div>
               </div>
             </div>
           </div>
@@ -818,221 +408,202 @@
       </div>
     </section>
 
-    <!-- =========================================
-         CATEGORY FILTER & PRODUCT SHOWCASE GRID
-         ========================================= -->
-    <section id="koleksiyonlar" class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <section id="koleksiyonlar" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="theme-badge inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3">Koleksiyonlar</span>
-          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Öne Çıkan Ürün Grupları</h2>
-          <p class="text-muted text-sm sm:text-base mt-2 max-w-xl">
-            Kategoriye göre filtrele, ürün kartına tıklayarak detayları incele ve doğrudan Dolap, Shopier veya Gardrops’a geç.
+          <span class="pill-badge inline-block text-xs px-3 py-1 mb-3">Koleksiyonlar</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#ECFDF5]">Öne Çıkan Evrenler</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] mt-2">
+            Her koleksiyon kartı kendi özel sayfasında açılır. İstediğin evreni seç ve ürünleri incele.
           </p>
         </div>
-
-        <!-- Filter Tabs -->
-        <div id="filter-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Ürün kategorileri">
-          <button type="button" data-filter="all" class="filter-btn tab-active px-4 py-2 rounded-xl border themed-border text-xs sm:text-sm font-semibold transition cursor-pointer">
-            Tümü
-          </button>
-          <button type="button" data-filter="charm" class="filter-btn btn-outline px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-            Anahtarlık & Charm
-          </button>
-          <button type="button" data-filter="cosplay" class="filter-btn btn-outline px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-            Cosplay & Prop
-          </button>
-          <button type="button" data-filter="digital" class="filter-btn btn-outline px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-            Dijital & Özel Üretim
-          </button>
-        </div>
+        <span class="text-xs font-bold text-[#ECFDF5] uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#14532D] border-2 border-[#4ADE80]">3 Aktif Koleksiyon</span>
       </div>
 
-      <!-- Product Cards Grid (Rendered dynamically via JS) -->
-      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Cards injected by JavaScript -->
-      </div>
-    </section>
-
-    <!-- =========================================
-         SATIŞ KANALLARI (HIGH-CONTRAST STRIP)
-         ========================================= -->
-    <section id="satis-kanallari" class="reveal border-y themed-border" style="background-color: var(--bg-surface);">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="theme-badge inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3">Güvenli Alışveriş</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Resmi Satış Kanallarımız</h2>
-          <p class="text-muted text-sm sm:text-base mt-2">
-            Sana en uygun kargo ve ödeme avantajı sunan platformu seçerek Dino Craft ürünlerine hemen ulaşabilirsin.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Dolap Card -->
-          <a href="https://dolap.com" target="_blank" rel="noopener noreferrer"
-            class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4 group">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-emerald-500/15 text-emerald-500 shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-                  <path d="M3 6h18"/>
-                  <path d="M16 10a4 4 0 0 1-8 0"/>
-                </svg>
-              </div>
-              <div>
-                <div class="font-bold text-lg flex items-center gap-2">
-                  Dolap
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Popüler</span>
-                </div>
-                <div class="text-xs sm:text-sm text-muted">@dinocraft</div>
-              </div>
-            </div>
-            <span class="text-xl transition-transform group-hover:translate-x-1 accent-text">→</span>
-          </a>
-
-          <!-- Shopier Card -->
-          <a href="https://shopier.com" target="_blank" rel="noopener noreferrer"
-            class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4 group">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-amber-500/15 text-amber-500 shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2"/>
-                  <line x1="2" y1="10" x2="22" y2="10"/>
-                </svg>
-              </div>
-              <div>
-                <div class="font-bold text-lg">Shopier</div>
-                <div class="text-xs sm:text-sm text-muted">Kredi Kartı & Taksit</div>
-              </div>
-            </div>
-            <span class="text-xl transition-transform group-hover:translate-x-1 accent-text">→</span>
-          </a>
-
-          <!-- Gardrops Card -->
-          <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer"
-            class="surface-card rounded-2xl p-6 flex items-center justify-between gap-4 group">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-pink-500/15 text-pink-500 shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="font-bold text-lg">Gardrops</div>
-                <div class="text-xs sm:text-sm text-muted">Ücretsiz Kargo Fırsatı</div>
-              </div>
-            </div>
-            <span class="text-xl transition-transform group-hover:translate-x-1 accent-text">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================
-         ÖZEL SİPARİŞ & ÜRETİM SÜRECİ
-         ========================================= -->
-    <section id="ozel-siparis" class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- 3-Step Process -->
-        <div class="lg:col-span-6 space-y-6" id="hakkimizda">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="one-piece.html" class="collection-card surface-card p-6 flex flex-col justify-between group">
           <div>
-            <span class="theme-badge inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3">Üretim Süreci</span>
-            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">Nasıl Üretiyoruz?</h2>
-            <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
-              İzmir’deki atölyemizde her parçayı dijital modellemeden son UV reçine parlaklığına kadar özenle hazırlıyoruz.
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="pill-badge text-[11px] px-2.5 py-0.5">Anime Serisi</span>
+              <span class="text-xs font-bold text-[#86EFAC]">one-piece.html</span>
+            </div>
+            <div class="aspect-[4/3] rounded-2xl border-[2.5px] border-[#4ADE80] flex items-center justify-center mb-5" style="background-color: var(--bg-card-inner);">
+              <svg viewBox="0 0 120 90" class="w-28 h-auto" fill="none" aria-hidden="true">
+                <ellipse cx="60" cy="56" rx="48" ry="13" fill="#DCFCE7" stroke="#052E16" stroke-width="4"/>
+                <path d="M28 54 C28 24, 92 24, 92 54 Z" fill="#22C55E" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="28" y="42" width="64" height="9" fill="#052E16"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#ECFDF5]">One Piece</h3>
+            <p class="text-sm font-medium text-[#A7F3D0] mt-2 leading-relaxed">
+              Hasır Şapka tayfasından 4 renkli anahtarlık, charm ve özel tasarım 3D figür detayları.
             </p>
           </div>
+          <div class="mt-6 pt-4 border-t-2 border-[#22C55E]/30 flex items-center justify-between font-bold text-sm text-[#4ADE80]">
+            <span>Koleksiyonu Aç</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
 
-          <div class="space-y-4">
-            <!-- Step 1 -->
-            <div class="surface-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base shrink-0" style="background-color: var(--badge-bg); color: var(--badge-text);">
-                1
-              </div>
-              <div>
-                <h3 class="font-bold text-base sm:text-lg">Tasarım & Renk Onayı</h3>
-                <p class="text-sm text-muted mt-1">
-                  İstediğin anime/oyun karakterini, logoyu veya cosplay prop ölçüsünü birlikte netleştirip 4 renkli önizlemeyi onayına sunuyoruz.
-                </p>
-              </div>
+        <a href="doctor-who.html" class="collection-card surface-card p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="pill-badge text-[11px] px-2.5 py-0.5">Bilim Kurgu</span>
+              <span class="text-xs font-bold text-[#86EFAC]">doctor-who.html</span>
             </div>
+            <div class="aspect-[4/3] rounded-2xl border-[2.5px] border-[#4ADE80] flex items-center justify-center mb-5" style="background-color: var(--bg-card-inner);">
+              <svg viewBox="0 0 120 96" class="w-24 h-auto" fill="none" aria-hidden="true">
+                <rect x="55" y="6" width="10" height="8" rx="2" fill="#DCFCE7" stroke="#052E16" stroke-width="3.5"/>
+                <rect x="36" y="14" width="48" height="10" fill="#052E16"/>
+                <rect x="34" y="24" width="52" height="62" rx="2" fill="#22C55E" stroke="#052E16" stroke-width="4"/>
+                <rect x="42" y="32" width="14" height="16" fill="#ECFDF5" stroke="#052E16" stroke-width="3"/>
+                <rect x="64" y="32" width="14" height="16" fill="#ECFDF5" stroke="#052E16" stroke-width="3"/>
+                <line x1="60" y1="24" x2="60" y2="86" stroke="#052E16" stroke-width="3"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#ECFDF5]">Doctor Who</h3>
+            <p class="text-sm font-medium text-[#A7F3D0] mt-2 leading-relaxed">
+              Zaman ve uzayda yolculuk temalı 10. ve 11. Doktor, Cybermen ve özel charm serisi.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-[#22C55E]/30 flex items-center justify-between font-bold text-sm text-[#4ADE80]">
+            <span>Koleksiyonu Aç</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
 
-            <!-- Step 2 -->
-            <div class="surface-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base shrink-0" style="background-color: var(--badge-bg); color: var(--badge-text);">
-                2
-              </div>
-              <div>
-                <h3 class="font-bold text-base sm:text-lg">0.4mm Hassas 3D Baskı & UV Reçine</h3>
-                <p class="text-sm text-muted mt-1">
-                  Solid-block çok renkli baskı ile boya dökülmesi olmadan canlı renkler elde ediyor, yüzeyi UV reçine ile cam gibi parlatıyoruz.
-                </p>
-              </div>
+        <a href="hazbin-hotel.html" class="collection-card surface-card p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="pill-badge text-[11px] px-2.5 py-0.5">Animasyon</span>
+              <span class="text-xs font-bold text-[#86EFAC]">hazbin-hotel.html</span>
             </div>
+            <div class="aspect-[4/3] rounded-2xl border-[2.5px] border-[#4ADE80] flex items-center justify-center mb-5" style="background-color: var(--bg-card-inner);">
+              <svg viewBox="0 0 120 96" class="w-24 h-auto" fill="none" aria-hidden="true">
+                <rect x="44" y="12" width="32" height="44" rx="16" fill="#22C55E" stroke="#052E16" stroke-width="4"/>
+                <line x1="48" y1="28" x2="72" y2="28" stroke="#052E16" stroke-width="3.5"/>
+                <line x1="48" y1="38" x2="72" y2="38" stroke="#052E16" stroke-width="3.5"/>
+                <path d="M36 44 C36 62, 84 62, 84 44" stroke="#ECFDF5" stroke-width="4" stroke-linecap="round"/>
+                <line x1="60" y1="59" x2="60" y2="80" stroke="#ECFDF5" stroke-width="4"/>
+                <rect x="42" y="78" width="36" height="8" rx="4" fill="#DCFCE7" stroke="#052E16" stroke-width="3.5"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#ECFDF5]">Hazbin Hotel</h3>
+            <p class="text-sm font-medium text-[#A7F3D0] mt-2 leading-relaxed">
+              Alastor ve sevilen karakterlerden kalın hatlı, parlak UV reçine kaplı anahtarlıklar.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-[#22C55E]/30 flex items-center justify-between font-bold text-sm text-[#4ADE80]">
+            <span>Koleksiyonu Aç</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
 
-            <!-- Step 3 -->
-            <div class="surface-card rounded-2xl p-5 flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base shrink-0" style="background-color: var(--badge-bg); color: var(--badge-text);">
-                3
-              </div>
-              <div>
-                <h3 class="font-bold text-base sm:text-lg">İzmir’den Hızlı Kargo</h3>
-                <p class="text-sm text-muted mt-1">
-                  Kalite kontrol ve LED/halka montajı sonrası özenle paketleyip Dolap, Shopier veya Gardrops üzerinden hızlıca kargoluyoruz.
-                </p>
-              </div>
+    <section id="magazalar" class="border-y-[3px] border-[#22C55E]" style="background-color: rgba(14, 32, 23, 0.88); backdrop-filter: blur(4px);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="pill-badge inline-block text-xs px-3 py-1 mb-3">Satış & Sosyal</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#ECFDF5]">Mağazalar & Sosyal Medya</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] mt-2">
+            Sipariş vermek veya yeni baskıları takip etmek için aşağıdaki kanallardan bize ulaşabilirsin.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Instagram</div>
+              <div class="text-xs font-bold text-[#86EFAC]">@dinocraft</div>
             </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://shopier.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Shopier</div>
+              <div class="text-xs font-bold text-[#86EFAC]">Güvenli Kartla Ödeme</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://dolap.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Dolap</div>
+              <div class="text-xs font-bold text-[#86EFAC]">@dinocraft</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Gardrops</div>
+              <div class="text-xs font-bold text-[#86EFAC]">Hızlı Kargo Fırsatı</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozel-siparis" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="pill-badge inline-block text-xs px-3 py-1">Özel Sipariş</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#ECFDF5]">İstediğin Karakteri Birlikte Üretelim</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] leading-relaxed">
+            Listede olmayan bir anime, oyun karakteri veya cosplay prop fikrin mi var? İzmir atölyemizde <strong class="text-[#ECFDF5]">4 renkli solid-block 3D baskı</strong> ve <strong class="text-[#ECFDF5]">UV reçine</strong> kaplamayla kişiye özel üretim yapıyoruz.
+          </p>
+          <div class="surface-card p-4 text-sm space-y-1.5">
+            <div class="font-bold text-[#4ADE80]">Üretim Notları</div>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• 0.4 mm nozzle ile net, kalın hatlı detaylar</p>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• Maksimum 4 düz renk (gölgesiz canlı görünüm)</p>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• İzmir’den korumalı paketleme ile hızlı kargo</p>
           </div>
         </div>
 
-        <!-- Custom Order Request Form (Mock Submission) -->
-        <div class="lg:col-span-6">
-          <div class="surface-card rounded-3xl p-6 sm:p-8">
-            <h3 class="text-xl sm:text-2xl font-bold mb-1">Özel Sipariş Talebi</h3>
-            <p class="text-xs sm:text-sm text-muted mb-6">
-              Kendi tasarımın veya cosplay prop fikrin mi var? Kısa bilgi bırak, renk ve fiyat önizlemesi paylaşalım.
-            </p>
-
+        <div class="lg:col-span-7">
+          <div class="surface-card p-6 sm:p-8">
             <form id="custom-order-form" class="space-y-4">
-              <div>
-                <label for="order-name" class="block text-xs font-semibold mb-1.5">Adınız / Kullanıcı Adınız</label>
-                <input id="order-name" type="text" required placeholder="Örn: Deniz / @deniz_cosplay"
-                  class="w-full px-4 py-2.5 rounded-xl border themed-border text-sm focus:outline-none focus:ring-2"
-                  style="background-color: var(--bg-page); color: var(--text-main);" />
-              </div>
-
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="order-category" class="block text-xs font-semibold mb-1.5">Ürün Tipi</label>
-                  <select id="order-category"
-                    class="w-full px-4 py-2.5 rounded-xl border themed-border text-sm focus:outline-none focus:ring-2"
-                    style="background-color: var(--bg-page); color: var(--text-main);">
-                    <option>Anahtarlık & Charm</option>
-                    <option>LED'li Cosplay Prop</option>
-                    <option>Dijital / Akıllı Prototip</option>
-                    <option>Süblimasyon Kupa & Set</option>
-                  </select>
+                  <label for="order-name" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Adınız / Kullanıcı Adınız</label>
+                  <input id="order-name" type="text" required placeholder="Örn: Deniz / @deniz_cosplay"
+                         class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]" />
                 </div>
                 <div>
-                  <label for="order-contact" class="block text-xs font-semibold mb-1.5">İletişim (E-posta / IG)</label>
+                  <label for="order-contact" class="block text-xs font-bold text-[#86EFAC] mb-1.5">İletişim (IG / E-posta)</label>
                   <input id="order-contact" type="text" required placeholder="@kullaniciadi veya e-posta"
-                    class="w-full px-4 py-2.5 rounded-xl border themed-border text-sm focus:outline-none focus:ring-2"
-                    style="background-color: var(--bg-page); color: var(--text-main);" />
+                         class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]" />
                 </div>
               </div>
 
               <div>
-                <label for="order-details" class="block text-xs font-semibold mb-1.5">Tasarım Detayı</label>
-                <textarea id="order-details" rows="3" required placeholder="Karakter adı, yaklaşık boyut (cm), renk tercihi veya LED isteği..."
-                  class="w-full px-4 py-2.5 rounded-xl border themed-border text-sm focus:outline-none focus:ring-2 resize-none"
-                  style="background-color: var(--bg-page); color: var(--text-main);"></textarea>
+                <label for="order-type" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Ürün Tipi</label>
+                <select id="order-type"
+                        class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]">
+                  <option>Anahtarlık & Charm (5x5 cm)</option>
+                  <option>Cosplay Prop / Aksesuar</option>
+                  <option>Özel Seri / Set</option>
+                </select>
               </div>
 
-              <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold text-sm sm:text-base cursor-pointer">
-                Talep Önizlemesi Gönder
+              <div>
+                <label for="order-details" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Karakter / Prop / Renk Detayı</label>
+                <textarea id="order-details" rows="3" required placeholder="İstediğiniz karakter, renk tercihleri ve varsa ölçü notu..."
+                          class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium resize-none focus:outline-none focus:ring-2 focus:ring-[#22C55E]"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3 text-sm sm:text-base">
+                Özel Sipariş Talebi Gönder
               </button>
-              <p class="text-[11px] text-center text-muted">
-                * Bu bir etkileşimli önizleme formudur; gönderim yalnızca test bildirimi gösterir.
+              <p class="text-[11px] font-medium text-center text-[#86EFAC]">
+                * GitHub Pages statik önizleme formudur; gönderim anında ekranda onay bildirimi gösterir.
               </p>
             </form>
           </div>
@@ -1041,452 +612,30 @@
     </section>
   </main>
 
-  <!-- =========================================
-       FOOTER
-       ========================================= -->
-  <footer class="border-t themed-border py-10 px-4 sm:px-6" style="background-color: var(--bg-surface);">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
-      <div class="flex items-center gap-2 font-medium">
-        <span class="brand-font font-bold text-base" style="color: var(--text-main);">Dino Craft</span>
+  <footer class="border-t-[3px] border-[#22C55E] py-8 px-4 sm:px-6" style="background-color: #09150F;">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#86EFAC]">
+      <div class="flex items-center gap-2">
+        <span class="brand-font font-bold text-base text-[#ECFDF5]">Dino Craft</span>
         <span>•</span>
         <span>İzmir, Türkiye</span>
       </div>
-      <div class="flex flex-wrap items-center gap-5">
-        <a href="https://dolap.com" target="_blank" rel="noopener noreferrer" class="hover:underline">Dolap (@dinocraft)</a>
-        <a href="https://shopier.com" target="_blank" rel="noopener noreferrer" class="hover:underline">Shopier</a>
-        <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer" class="hover:underline">Gardrops</a>
-      </div>
-      <div>© 2026 Dino Craft — Google Sites Vitrin Taslağı</div>
+      <div>© 2026 Dino Craft — Tüm hakları saklıdır.</div>
     </div>
   </footer>
 
-  <!-- =========================================
-       PRODUCT PREVIEW MODAL
-       ========================================= -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="surface-card animate-fade-up w-full max-w-lg rounded-3xl p-6 sm:p-7 relative shadow-2xl">
-      <button id="modal-close" type="button" aria-label="Kapat"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full border themed-border flex items-center justify-center hover:opacity-80 cursor-pointer"
-        style="background-color: var(--bg-page);">
-        ✕
-      </button>
-
-      <div id="modal-icon-wrap" class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"></div>
-      <span id="modal-badge" class="theme-badge inline-block text-xs font-semibold px-3 py-1 rounded-full mb-2"></span>
-      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug"></h3>
-      <p id="modal-desc" class="text-sm text-muted mt-2 leading-relaxed"></p>
-
-      <div id="modal-specs" class="grid grid-cols-2 gap-3 my-5 text-xs"></div>
-
-      <div class="space-y-2.5 pt-2 border-t themed-border">
-        <div class="text-xs font-semibold text-muted mb-2">Bu ürünü platformda incele:</div>
-        <a href="https://dolap.com" target="_blank" rel="noopener noreferrer"
-          class="btn-primary w-full py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
-          Dolap’ta Gör (@dinocraft)
-        </a>
-        <div class="grid grid-cols-2 gap-2.5">
-          <a href="https://shopier.com" target="_blank" rel="noopener noreferrer"
-            class="btn-outline py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center">
-            Shopier
-          </a>
-          <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer"
-            class="btn-outline py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center">
-            Gardrops
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================
-       CONFIRMATION TOAST NOTIFICATION
-       ========================================= -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl p-4 shadow-xl border themed-border animate-fade-up"
-    style="background-color: var(--bg-surface);" role="status" aria-live="polite">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl p-4 border-[2.5px] border-[#4ADE80] animate-fade-up"
+       style="background-color: #12261C; box-shadow: 5px 5px 0 #050C08;" role="status" aria-live="polite">
     <div class="flex items-start gap-3">
-      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5"
-        style="background-color: var(--accent-primary); color: var(--accent-text);">✓</span>
+      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border-2 border-[#ECFDF5]"
+            style="background-color: var(--accent); color: #052E16;">✓</span>
       <div>
-        <div class="font-bold text-sm">Talebiniz Alındı (Önizleme)</div>
-        <p class="text-xs text-muted mt-0.5" id="toast-message">
-          Teşekkürler! Gerçek sitede bu mesaj doğrudan size veya WhatsApp/IG hattınıza yönlendirilir.
-        </p>
+        <div class="font-bold text-sm text-[#ECFDF5]">Talebiniz Alındı!</div>
+        <p class="text-xs font-medium text-[#A7F3D0] mt-0.5" id="toast-message"></p>
       </div>
     </div>
   </div>
 
-  <!-- =========================================
-       INTERACTIVE LOGIC (Vanilla JS)
-       ========================================= -->
   <script>
-    // Product Catalog Data
-    const products = [
-      {
-        id: 'anime-keychain',
-        category: 'charm',
-        badge: 'UV Reçine Kaplamalı',
-        title: 'Anime & Oyun Temalı 4 Renkli Anahtarlıklar',
-        shortDesc: 'Katı blok 4 renkli 3D baskı teknolojisiyle boya dökülmesi olmayan, parlak reçine kaplı dayanıklı anahtarlıklar.',
-        priceHint: 'Dolap / Shopier',
-        specs: ['4 Renk Solid-Block', 'Parlak UV Reçine', 'Çelik Anahtarlık Halkası', 'İzmir Üretim'],
-        icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M12 10v3"/><rect x="6" y="13" width="12" height="8" rx="3"/></svg>`
-      },
-      {
-        id: 'led-cosplay',
-        category: 'cosplay',
-        badge: 'Giyilebilir LED',
-        title: 'LED’li ve Hareketli Cosplay Prop’ları',
-        shortDesc: 'Etkinlik ve fotoğraf çekimleri için hafif, dayanıklı ve dahili LED aydınlatmalı özel cosplay aksesuarları.',
-        priceHint: 'Özel Fiyat / Sipariş',
-        specs: ['Hafif 3D Gövde', 'USB / Pil LED Sistemi', 'Modüler Montaj', 'Kişiye Özel Ölçü'],
-        icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
-      },
-      {
-        id: 'custom-charm',
-        category: 'charm',
-        badge: 'Özel Tasarım',
-        title: 'Özel Tasarım Karakter Charm’ları & Ayraçlar',
-        shortDesc: 'Çanta, telefon ve defterler için ince profilli, canlı renkli karakter charm’ları ve kitap ayraçları.',
-        priceHint: 'Dolap / Gardrops',
-        specs: ['Hafif & İnce Profil', 'Çift Renkli Arka Yüz', 'Hediye Paketli', 'Set İndirimi'],
-        icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
-      },
-      {
-        id: 'digital-prototype',
-        category: 'digital',
-        badge: 'Dijital & Elektronik',
-        title: 'Akıllı / Dijital Anahtarlık Prototipleri',
-        shortDesc: 'NFC etiketli, mini ekranlı veya özel sensör yuvalı 3D baskı muhafazalar ve akıllı aksesuar prototipleri.',
-        priceHint: 'Shopier / Özel',
-        specs: ['Özel Kasa Tasarımı', 'NFC / Devre Uyumlu', '0.4mm Hassas Baskı', 'Hızlı Prototipleme'],
-        icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`
-      },
-      {
-        id: 'sublimation-set',
-        category: 'digital',
-        badge: 'Hediye Seti',
-        title: 'Süblimasyon Kupa & Özel Baskı Setleri',
-        shortDesc: 'Sevdiğin anime veya oyun temasıyla hazırlanan süblimasyon kupalar ve uyumlu 3D anahtarlık kombinleri.',
-        priceHint: 'Dolap / Shopier',
-        specs: ['Canlı Süblimasyon Baskı', '3D Anahtarlık Eşlikçisi', 'Güvenli Kutu Kargo', 'Kişiye Özel Yazı'],
-        icon: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`
-      }
-    ];
-
-    const productGrid = document.getElementById('product-grid');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const themeButtons = document.querySelectorAll('.theme-btn');
-
-    // 60-30-10 Color Theory Presets
-    const themePresets = {
-      'paper-mint': {
-        bg: '#F7F6F0', surface: '#ECECE4', accent: '#16A34A',
-        secondary: '#15803D', ink: '#18181B', muted: '#52525B',
-        accentText: '#FFFFFF', badgeBg: 'rgba(22, 163, 74, 0.14)', badgeText: '#166534'
-      },
-      'warm-studio': {
-        bg: '#FAF5EE', surface: '#F1E7D8', accent: '#EA580C',
-        secondary: '#D97706', ink: '#271E19', muted: '#6B5B4E',
-        accentText: '#FFFFFF', badgeBg: 'rgba(234, 88, 12, 0.14)', badgeText: '#9A3412'
-      },
-      'ice-coral': {
-        bg: '#F1F6FA', surface: '#FFFFFF', accent: '#E11D48',
-        secondary: '#2563EB', ink: '#0F172A', muted: '#475569',
-        accentText: '#FFFFFF', badgeBg: 'rgba(225, 29, 72, 0.12)', badgeText: '#9F1239'
-      },
-      'dark-archive': {
-        bg: '#0E1512', surface: '#17221D', accent: '#A3E635',
-        secondary: '#34D399', ink: '#F4F7F2', muted: '#A7B8AF',
-        accentText: '#0E1512', badgeBg: 'rgba(163, 230, 53, 0.16)', badgeText: '#BEF264'
-      }
-    };
-
-    // WCAG Relative Luminance & Contrast Helper
-    function hexToRgb(hex) {
-      const clean = hex.replace('#', '');
-      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
-      const num = parseInt(full, 16);
-      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
-    }
-    function luminance(hex) {
-      const [r, g, b] = hexToRgb(hex).map(v => {
-        const s = v / 255;
-        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-      });
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    }
-    function contrastRatio(hexA, hexB) {
-      const l1 = Math.max(luminance(hexA), luminance(hexB));
-      const l2 = Math.min(luminance(hexA), luminance(hexB));
-      return (l1 + 0.05) / (l2 + 0.05);
-    }
-
-    // Studio Elements
-    const studioDrawer = document.getElementById('color-studio-drawer');
-    const openStudioBtn = document.getElementById('open-studio-btn');
-    const closeStudioBtn = document.getElementById('close-studio-btn');
-    const pickerBg = document.getElementById('picker-bg');
-    const pickerSurface = document.getElementById('picker-surface');
-    const pickerAccent = document.getElementById('picker-accent');
-    const pickerInk = document.getElementById('picker-ink');
-    const sliderBorder = document.getElementById('slider-border');
-    const sliderRadius = document.getElementById('slider-radius');
-    const sliderParticles = document.getElementById('slider-particles');
-    const toggleFlatContour = document.getElementById('toggle-flat-contour');
-    const copyCssVarsBtn = document.getElementById('copy-css-vars-btn');
-    const resetStudioBtn = document.getElementById('reset-studio-btn');
-
-    let activeThemeKey = 'paper-mint';
-    let currentSecondary = themePresets['paper-mint'].secondary;
-
-    openStudioBtn.addEventListener('click', () => studioDrawer.classList.remove('is-closed'));
-    closeStudioBtn.addEventListener('click', () => studioDrawer.classList.add('is-closed'));
-
-    function updateContrastIndicator(bgHex, accentHex, inkHex) {
-      const textRatio = contrastRatio(inkHex, bgHex);
-      const ctaWhiteRatio = contrastRatio('#FFFFFF', accentHex);
-      const ctaDarkRatio = contrastRatio('#0E1512', accentHex);
-      const bestCtaText = ctaWhiteRatio >= ctaDarkRatio ? '#FFFFFF' : '#0E1512';
-      const bestCtaRatio = Math.max(ctaWhiteRatio, ctaDarkRatio);
-
-      document.documentElement.style.setProperty('--accent-text', bestCtaText);
-
-      const badge = document.getElementById('contrast-ratio-badge');
-      const warn = document.getElementById('contrast-warning');
-      const level = textRatio >= 7 ? 'AAA' : textRatio >= 4.5 ? 'AA' : 'Düşük';
-      badge.textContent = `${textRatio.toFixed(1)}:1 • ${level}`;
-
-      if (textRatio < 4.5 || bestCtaRatio < 3) {
-        warn.textContent = `Uyarı: Kontrast düşük (Buton: ${bestCtaRatio.toFixed(1)}:1). Okunabilirlik için ton farkını artır.`;
-        warn.style.color = '#DC2626';
-      } else {
-        warn.textContent = `Dengeli kontrast. Buton metni otomatik ${bestCtaText === '#FFFFFF' ? 'beyaz' : 'koyu'} seçildi (${bestCtaRatio.toFixed(1)}:1).`;
-        warn.style.color = 'var(--text-muted)';
-      }
-    }
-
-    function syncStudioFromPreset(key) {
-      const preset = themePresets[key] || themePresets['paper-mint'];
-      activeThemeKey = key;
-      currentSecondary = preset.secondary;
-      document.body.setAttribute('data-theme', key);
-
-      // Clear inline overrides so preset CSS variables take effect cleanly
-      ['--bg-page', '--bg-surface', '--accent-primary', '--accent-secondary', '--border-color', '--text-main', '--text-muted', '--badge-bg', '--badge-text']
-        .forEach(v => document.documentElement.style.removeProperty(v));
-
-      pickerBg.value = preset.bg;
-      pickerSurface.value = preset.surface;
-      pickerAccent.value = preset.accent;
-      pickerInk.value = preset.ink;
-
-      document.getElementById('hex-bg').textContent = preset.bg;
-      document.getElementById('hex-surface').textContent = preset.surface;
-      document.getElementById('hex-accent').textContent = preset.accent;
-      document.getElementById('hex-ink').textContent = preset.ink;
-
-      document.getElementById('ratio-bar-bg').style.backgroundColor = preset.bg;
-      document.getElementById('ratio-bar-surface').style.backgroundColor = preset.surface;
-      document.getElementById('ratio-bar-accent').style.backgroundColor = preset.accent;
-
-      updateContrastIndicator(preset.bg, preset.accent, preset.ink);
-    }
-
-    function applyCustomColors() {
-      const bg = pickerBg.value;
-      const surface = pickerSurface.value;
-      const accent = pickerAccent.value;
-      const ink = pickerInk.value;
-
-      document.documentElement.style.setProperty('--bg-page', bg);
-      document.documentElement.style.setProperty('--bg-surface', surface);
-      document.documentElement.style.setProperty('--accent-primary', accent);
-      document.documentElement.style.setProperty('--border-color', ink);
-      document.documentElement.style.setProperty('--text-main', ink);
-
-      document.getElementById('hex-bg').textContent = bg;
-      document.getElementById('hex-surface').textContent = surface;
-      document.getElementById('hex-accent').textContent = accent;
-      document.getElementById('hex-ink').textContent = ink;
-
-      document.getElementById('ratio-bar-bg').style.backgroundColor = bg;
-      document.getElementById('ratio-bar-surface').style.backgroundColor = surface;
-      document.getElementById('ratio-bar-accent').style.backgroundColor = accent;
-
-      updateContrastIndicator(bg, accent, ink);
-    }
-
-    [pickerBg, pickerSurface, pickerAccent, pickerInk].forEach(input => {
-      input.addEventListener('input', applyCustomColors);
-    });
-
-    sliderBorder.addEventListener('input', () => {
-      const val = `${sliderBorder.value}px`;
-      document.documentElement.style.setProperty('--border-width', val);
-      document.getElementById('val-border').textContent = val;
-    });
-
-    sliderRadius.addEventListener('input', () => {
-      const val = `${sliderRadius.value}px`;
-      document.documentElement.style.setProperty('--card-radius', val);
-      document.getElementById('val-radius').textContent = val;
-    });
-
-    toggleFlatContour.addEventListener('change', () => {
-      document.body.classList.toggle('flat-contour', toggleFlatContour.checked);
-    });
-
-    copyCssVarsBtn.addEventListener('click', () => {
-      const cssSnippet = `:root {\n  --bg-page: ${pickerBg.value};\n  --bg-surface: ${pickerSurface.value};\n  --accent-primary: ${pickerAccent.value};\n  --border-color: ${pickerInk.value};\n  --text-main: ${pickerInk.value};\n  --border-width: ${sliderBorder.value}px;\n  --card-radius: ${sliderRadius.value}px;\n}`;
-      const ta = document.createElement('textarea');
-      ta.value = cssSnippet;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      ta.remove();
-
-      toastMsg.textContent = 'CSS değişkenleri panoya kopyalandı!';
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-    });
-
-    resetStudioBtn.addEventListener('click', () => {
-      sliderBorder.value = '1.5';
-      sliderRadius.value = '16';
-      sliderParticles.value = '14';
-      toggleFlatContour.checked = false;
-      document.body.classList.remove('flat-contour');
-      document.documentElement.style.setProperty('--border-width', '1.5px');
-      document.documentElement.style.setProperty('--card-radius', '16px');
-      document.getElementById('val-border').textContent = '1.5px';
-      document.getElementById('val-radius').textContent = '16px';
-      document.getElementById('val-particles').textContent = '14';
-      buildParticles(14);
-      syncStudioFromPreset('paper-mint');
-      themeButtons.forEach(b => b.classList.toggle('theme-pill-active', b.dataset.setTheme === 'paper-mint'));
-    });
-
-    // Render Products by Category
-    function renderProducts(filter = 'all') {
-      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-
-      productGrid.innerHTML = filtered.map((item, idx) => `
-        <article class="surface-card product-card animate-fade-up rounded-2xl p-6 flex flex-col justify-between h-full" style="animation-delay: ${idx * 65}ms;">
-          <div>
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
-                style="background-color: var(--badge-bg); color: var(--badge-text);">
-                ${item.icon}
-              </div>
-              <span class="theme-badge text-[11px] font-semibold px-2.5 py-1 rounded-full">${item.badge}</span>
-            </div>
-
-            <h3 class="font-bold text-lg leading-snug mb-2">${item.title}</h3>
-            <p class="text-sm text-muted leading-relaxed">${item.shortDesc}</p>
-          </div>
-
-          <div class="pt-5 mt-5 border-t themed-border flex flex-wrap items-center justify-between gap-3">
-            <span class="text-xs font-medium text-muted">${item.priceHint}</span>
-            <button type="button" data-product-id="${item.id}"
-              class="open-modal-btn btn-primary text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl cursor-pointer">
-              Dolap / Shopier’de Gör
-            </button>
-          </div>
-        </article>
-      `).join('');
-
-      // Attach modal click listeners
-      document.querySelectorAll('.open-modal-btn').forEach(btn => {
-        btn.addEventListener('click', () => openProductModal(btn.dataset.productId));
-      });
-
-      // Subtle 3D tilt hover effect on desktop only (non-touch)
-      if (isDesktopPointer) {
-        document.querySelectorAll('.product-card').forEach(card => {
-          card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
-          });
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-          });
-        });
-      }
-    }
-
-    // Category Filter Handling
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.classList.remove('tab-active');
-          b.classList.add('btn-outline');
-        });
-        btn.classList.add('tab-active');
-        btn.classList.remove('btn-outline');
-        renderProducts(btn.dataset.filter);
-      });
-    });
-
-    // Live Theme Switcher Handling
-    themeButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const selectedTheme = btn.dataset.setTheme;
-        syncStudioFromPreset(selectedTheme);
-
-        themeButtons.forEach(b => b.classList.remove('theme-pill-active'));
-        btn.classList.add('theme-pill-active');
-      });
-    });
-
-    // Modal Logic
-    const modal = document.getElementById('product-modal');
-    const modalClose = document.getElementById('modal-close');
-    const modalIconWrap = document.getElementById('modal-icon-wrap');
-    const modalBadge = document.getElementById('modal-badge');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalSpecs = document.getElementById('modal-specs');
-
-    function openProductModal(id) {
-      const product = products.find(p => p.id === id);
-      if (!product) return;
-
-      modalIconWrap.innerHTML = product.icon;
-      modalIconWrap.style.backgroundColor = 'var(--badge-bg)';
-      modalIconWrap.style.color = 'var(--badge-text)';
-      modalBadge.textContent = product.badge;
-      modalTitle.textContent = product.title;
-      modalDesc.textContent = product.shortDesc;
-
-      modalSpecs.innerHTML = product.specs.map(spec => `
-        <div class="rounded-xl px-3 py-2 border themed-border font-medium flex items-center gap-2"
-          style="background-color: var(--bg-page);">
-          <span class="accent-text">•</span>
-          <span>${spec}</span>
-        </div>
-      `).join('');
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-    });
-
-    // Custom Order Form (Mock Submission + Toast)
     const form = document.getElementById('custom-order-form');
     const toast = document.getElementById('toast');
     const toastMsg = document.getElementById('toast-message');
@@ -1495,67 +644,14 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('order-name').value.trim();
-      const category = document.getElementById('order-category').value;
-
-      toastMsg.textContent = `Teşekkürler ${name}! "${category}" talebiniz önizleme modunda başarıyla oluşturuldu.`;
+      const type = document.getElementById('order-type').value;
+      toastMsg.textContent = `Teşekkürler ${name}! "${type}" talebiniz önizleme modunda kaydedildi.`;
       toast.classList.remove('hidden');
-
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 4500);
-
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
       form.reset();
     });
 
-    // =========================================
-    // AMBIENT FLOATING PARTICLES
-    // =========================================
-    const ambientBg = document.getElementById('ambient-bg');
-    function buildParticles(count = 14) {
-      ambientBg.innerHTML = '';
-      for (let i = 0; i < count; i++) {
-        const dust = document.createElement('span');
-        dust.className = 'ambient-dust';
-        const size = 6 + Math.random() * 14;
-        dust.style.width = `${size}px`;
-        dust.style.height = `${size}px`;
-        dust.style.left = `${Math.random() * 100}%`;
-        dust.style.top = `${Math.random() * 100}%`;
-        dust.style.backgroundColor = i % 2 === 0 ? 'var(--accent-primary)' : 'var(--accent-secondary)';
-        dust.style.animationDuration = `${7 + Math.random() * 9}s`;
-        dust.style.animationDelay = `${-Math.random() * 8}s`;
-        ambientBg.appendChild(dust);
-      }
-    }
-    buildParticles(14);
-
-    sliderParticles.addEventListener('input', () => {
-      const count = Number(sliderParticles.value);
-      document.getElementById('val-particles').textContent = String(count);
-      buildParticles(count);
-    });
-
-    // Initialize default 60-30-10 preset state
-    syncStudioFromPreset('paper-mint');
-
-    // =========================================
-    // SCROLL REVEAL (IntersectionObserver)
-    // =========================================
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // =========================================
-    // CUSTOM INTERACTIVE DINOSAUR CURSOR
-    // =========================================
-    // Strict desktop detection: require hover + fine pointer and no touch primary
     const isTouchDevice = ('ontouchstart' in window) && (navigator.maxTouchPoints > 0);
     const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isTouchDevice;
     const dinoCursor = document.getElementById('dino-cursor');
@@ -1583,16 +679,12 @@
 
     if (isDesktopPointer) {
       document.addEventListener('mousemove', (e) => {
-        if (e.clientX < mouseX - 1.5) {
-          dinoCursor.classList.add('is-flipped');
-        } else if (e.clientX > mouseX + 1.5) {
-          dinoCursor.classList.remove('is-flipped');
-        }
+        if (e.clientX < mouseX - 1.5) dinoCursor.classList.add('is-flipped');
+        else if (e.clientX > mouseX + 1.5) dinoCursor.classList.remove('is-flipped');
         mouseX = e.clientX;
         mouseY = e.clientY;
       });
 
-      // Smooth rAF follow loop
       function animateDino() {
         dinoX += (mouseX - dinoX) * 0.22;
         dinoY += (mouseY - dinoY) * 0.22;
@@ -1602,20 +694,14 @@
       }
       animateDino();
 
-      // Detect hover over clickable elements (works with dynamic cards too)
-      const interactiveSelector = 'a, button, input, select, textarea, .product-card, [role="button"]';
+      const interactiveSelector = 'a, button, input, select, textarea, .collection-card, .store-card';
       document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          dinoCursor.classList.add('is-hovering');
-        }
+        if (e.target.closest(interactiveSelector)) dinoCursor.classList.add('is-hovering');
       });
       document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          dinoCursor.classList.remove('is-hovering');
-        }
+        if (e.target.closest(interactiveSelector)) dinoCursor.classList.remove('is-hovering');
       });
 
-      // Big chomp + confetti burst + CHOMP! text on click (desktop only)
       document.addEventListener('mousedown', (e) => {
         if (!dinoEnabled) return;
         dinoCursor.classList.add('is-clicking');
@@ -1625,18 +711,18 @@
     }
 
     function spawnChompBurst(x, y) {
-      const colors = ['var(--accent-primary)', 'var(--accent-secondary)', '#ffffff'];
-      for (let i = 0; i < 9; i++) {
+      const colors = ['#22C55E', '#86EFAC', '#ECFDF5'];
+      for (let i = 0; i < 8; i++) {
         const p = document.createElement('span');
         p.className = 'dino-particle';
-        const angle = (Math.PI * 2 * i) / 9 + (Math.random() - 0.5) * 0.5;
-        const dist = 28 + Math.random() * 34;
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.5;
+        const dist = 26 + Math.random() * 32;
         p.style.left = `${x}px`;
         p.style.top = `${y}px`;
         p.style.backgroundColor = colors[i % colors.length];
         p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
         p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 240}deg`);
         document.body.appendChild(p);
         setTimeout(() => p.remove(), 620);
       }
@@ -1650,9 +736,6 @@
       document.body.appendChild(label);
       setTimeout(() => label.remove(), 680);
     }
-
-    // Initial Render
-    renderProducts('all');
   </script>
 </body>
 </html>
