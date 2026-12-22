@@ -1,1 +1,907 @@
 
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Craft — 3D Baskı Anahtarlık, Charm & Cosplay Prop Vitrini</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #09150F;
+      --bg-surface: #12261C;
+      --bg-surface-hover: #193527;
+      --bg-card-inner: #0B1912;
+      --accent: #22C55E;
+      --accent-hover: #16A34A;
+      --accent-soft: #14532D;
+      --ink: #ECFDF5;
+      --muted: #A7F3D0;
+      --border-strong: #4ADE80;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    /* Her tarayıcıda görünür Chibi Dinozor, Isırık ve Pati Arka Plan Katmanı */
+    #dino-bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-color: #09150F;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168' viewBox='0 0 168 168'%3E%3Cg transform='rotate(-12 84 84)' fill='none' stroke='%234ADE80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(10, 14) scale(1.05)'%3E%3Cpath d='M12 36 C12 22, 22 14, 34 14 L46 14 C52 14, 56 18, 56 23 L56 27 L42 27 L42 38 C42 44, 37 49, 30 49 L22 49 L22 55 L15 55 L15 48 L12 43 Z' fill='%23166534'/%3E%3Ccircle cx='42' cy='19' r='2.4' fill='%23ECFDF5' stroke='none'/%3E%3Cpath d='M12 38 L2 33 L8 42' fill='%23166534'/%3E%3C/g%3E%3Cg transform='translate(96, 16) rotate(14)'%3E%3Cpath d='M6 22 C16 6, 40 6, 50 22' stroke='%2386EFAC' stroke-width='3.2'/%3E%3Cpath d='M12 16 L16 25 L21 14 L28 25 L35 14 L40 25 L44 16' fill='%2322C55E' stroke='%2309150F' stroke-width='1.5'/%3E%3Cpath d='M8 34 C18 46, 38 46, 48 34' stroke='%2386EFAC' stroke-width='3.2'/%3E%3Cpath d='M15 39 L19 31 L25 40 L31 31 L37 40 L41 32' fill='%2322C55E' stroke='%2309150F' stroke-width='1.5'/%3E%3C/g%3E%3Cg transform='translate(94, 92) rotate(-18) scale(1.08)' fill='%234ADE80' stroke='none'%3E%3Cellipse cx='18' cy='24' rx='9' ry='8'/%3E%3Ccircle cx='8' cy='10' r='4'/%3E%3Ccircle cx='18' cy='7' r='4.2'/%3E%3Ccircle cx='28' cy='10' r='4'/%3E%3C/g%3E%3Cg transform='translate(20, 106) rotate(16) scale(0.92)' fill='%2386EFAC' stroke='none'%3E%3Cellipse cx='18' cy='24' rx='9' ry='8'/%3E%3Ccircle cx='8' cy='10' r='4'/%3E%3Ccircle cx='18' cy='7' r='4.2'/%3E%3Ccircle cx='28' cy='10' r='4'/%3E%3C/g%3E%3Cpath d='M74 74 L77 82 L85 85 L77 88 L74 96 L71 88 L63 85 L71 82 Z' fill='%234ADE80' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 168px 168px;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .surface-card,
+    .collection-card,
+    .store-card,
+    .grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .surface-card {
+      background-color: rgba(18, 38, 28, 0.95);
+      border: 2.5px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #050C08;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .surface-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 #22C55E;
+      background-color: var(--bg-surface-hover);
+    }
+
+    /* Evrene Özel Koleksiyon Kartları */
+    .fandom-card {
+      position: relative;
+      border-radius: 24px;
+      border: 3px solid var(--fandom-border);
+      background: linear-gradient(165deg, rgba(16, 36, 27, 0.98) 0%, var(--fandom-bg) 100%);
+      box-shadow: 7px 7px 0 #050C08;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .fandom-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 14%, var(--fandom-glow), transparent 58%);
+      pointer-events: none;
+    }
+
+    .fandom-card:hover {
+      transform: translate(-3px, -4px);
+      box-shadow: 10px 10px 0 var(--fandom-shadow);
+    }
+
+    .fandom-onepiece {
+      --fandom-border: #FACC15;
+      --fandom-bg: #1B170A;
+      --fandom-glow: rgba(250, 204, 21, 0.24);
+      --fandom-shadow: #EAB308;
+      --fandom-chip-bg: #FACC15;
+      --fandom-chip-ink: #1C1917;
+      --fandom-accent: #FDE047;
+    }
+
+    .fandom-doctorwho {
+      --fandom-border: #38BDF8;
+      --fandom-bg: #0A1826;
+      --fandom-glow: rgba(56, 189, 248, 0.25);
+      --fandom-shadow: #0284C7;
+      --fandom-chip-bg: #38BDF8;
+      --fandom-chip-ink: #082F49;
+      --fandom-accent: #7DD3FC;
+    }
+
+    .fandom-hazbin {
+      --fandom-border: #FB7185;
+      --fandom-bg: #220D16;
+      --fandom-glow: rgba(251, 113, 133, 0.25);
+      --fandom-shadow: #E11D48;
+      --fandom-chip-bg: #FB7185;
+      --fandom-chip-ink: #2A0612;
+      --fandom-accent: #FDA4AF;
+    }
+
+    .fandom-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2.5px solid #ECFDF5;
+      background-color: var(--fandom-chip-bg);
+      color: var(--fandom-chip-ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 4px 4px 0 #050C08;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .fandom-card:hover .fandom-cta {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #050C08;
+      filter: brightness(1.06);
+    }
+
+    .fandom-emblem-box {
+      position: relative;
+      border-radius: 18px;
+      border: 2.5px solid var(--fandom-border);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        #08120D;
+      box-shadow: inset 0 0 28px var(--fandom-glow);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #052E16;
+      border: 2.5px solid #ECFDF5;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #050C08;
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #4ADE80;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #050C08;
+    }
+
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #050C08;
+    }
+
+    .btn-outline {
+      background-color: rgba(18, 38, 28, 0.95);
+      color: #ECFDF5;
+      border: 2.5px solid #4ADE80;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #050C08;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: #166534;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 #050C08;
+    }
+
+    .btn-outline:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #050C08;
+    }
+
+    .pill-badge {
+      background-color: #14532D;
+      color: #DCFCE7;
+      border: 2px solid #4ADE80;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    @keyframes dinoBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .mascot-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: dinoBlink 4.2s infinite;
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .mascot-tail {
+      transform-origin: 95px 148px;
+      animation: tailWag 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    @keyframes tardisPulse {
+      0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 4px #38BDF8); }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px #7DD3FC); }
+    }
+    .tardis-beacon {
+      animation: tardisPulse 2.2s ease-in-out infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.dino-cursor-active,
+      body.dino-cursor-active a,
+      body.dino-cursor-active button,
+      body.dino-cursor-active input,
+      body.dino-cursor-active select,
+      body.dino-cursor-active textarea {
+        cursor: none !important;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #dino-cursor,
+      #dino-toggle-btn {
+        display: none !important;
+      }
+    }
+
+    #dino-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 50px;
+      height: 50px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    body.dino-cursor-active #dino-cursor {
+      display: block;
+    }
+
+    #dino-flip {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.14s ease-out;
+    }
+    #dino-cursor.is-flipped #dino-flip {
+      transform: scaleX(-1);
+    }
+
+    #dino-jaw {
+      transform-origin: 18px 26px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dinoChompHover {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(22deg); }
+    }
+    #dino-cursor.is-hovering #dino-jaw {
+      animation: dinoChompHover 0.42s ease-in-out infinite;
+    }
+    #dino-cursor.is-clicking #dino-jaw {
+      animation: none !important;
+      transform: rotate(30deg);
+    }
+    #dino-cursor.is-clicking #dino-svg {
+      transform: scale(0.84) rotate(-8deg);
+    }
+    #dino-svg {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes confettiBurst {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(var(--rot)); opacity: 0; }
+    }
+    .dino-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      border: 1.5px solid #052E16;
+      pointer-events: none;
+      z-index: 9998;
+      animation: confettiBurst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes chompPop {
+      0% { transform: translate(-50%, -50%) scale(0.6) rotate(-6deg); opacity: 0; }
+      30% { transform: translate(-50%, -95%) scale(1.1) rotate(4deg); opacity: 1; }
+      100% { transform: translate(-50%, -155%) scale(0.9) rotate(-3deg); opacity: 0; }
+    }
+    .chomp-text {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #4ADE80;
+      -webkit-text-stroke: 0.7px #052E16;
+      animation: chompPop 0.65s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="dino-cursor-active min-h-screen antialiased">
+
+  <!-- Görünür Chibi Dinozor, Isırık & Pati Desen Katmanı -->
+  <div id="dino-bg-pattern" aria-hidden="true"></div>
+
+  <div id="dino-cursor" aria-hidden="true">
+    <div id="dino-flip">
+      <svg id="dino-svg" viewBox="0 0 48 48" class="w-12 h-12" fill="none">
+        <path d="M9 22 C9 10, 21 7, 34 9.5 C40 10.5, 43 15, 43 20.5 L25 22 L9 25 Z"
+              fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M13 14 L10 7.5 L18 11 Z" fill="#15803D" stroke="#052E16" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M22 10 L21 4.5 L27 9 Z" fill="#15803D" stroke="#052E16" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="30" cy="15" r="3.2" fill="#FFFFFF" stroke="#052E16" stroke-width="1.6"/>
+        <circle cx="31.2" cy="15" r="1.5" fill="#052E16"/>
+        <circle cx="36" cy="18.5" r="1.6" fill="#86EFAC"/>
+        <path d="M28 21.5 L30.2 25 L32.2 21.2 L34.8 24.5 L37.2 20.8 L39.8 24 L41.2 20"
+              fill="#FFFFFF" stroke="#052E16" stroke-width="1.2" stroke-linejoin="round"/>
+        <g id="dino-jaw">
+          <path d="M18 25.5 L40.5 25.5 C39.5 31, 34 34, 25 32.5 L17 29.5 Z"
+                fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M26 26 L28 23 L30.2 26 L33.2 23.2 L35.2 26" fill="#FFFFFF" stroke="#052E16" stroke-width="1.1"/>
+        </g>
+        <path d="M10 24 L16 39 L26 37 L22 29" fill="#22C55E" stroke="#052E16" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b-[3px] border-[#22C55E]" style="background-color: rgba(9, 21, 15, 0.92); backdrop-filter: blur(10px);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center border-[2.5px] border-[#ECFDF5]" style="background-color: var(--accent); box-shadow: 3px 3px 0 #050C08;">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#052E16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17c0-5 3-9 8-9 2.5 0 4.5 1 5.5 2.5L21 9v4l-2 1v5h-3v-3h-4v3H9v-2H5z"/>
+            <circle cx="15" cy="11" r="1" fill="#052E16" stroke="none"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="brand-font text-lg sm:text-xl font-bold tracking-tight text-[#ECFDF5]">Dino Craft</div>
+          <div class="text-[11px] font-bold text-[#86EFAC]">İzmir Atölyesi • 3D Baskı</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-[#ECFDF5]" aria-label="Ana menü">
+        <a href="#koleksiyonlar" class="hover:text-[#4ADE80] transition">Koleksiyonlar</a>
+        <a href="#magazalar" class="hover:text-[#4ADE80] transition">Mağazalar</a>
+        <a href="#ozel-siparis" class="hover:text-[#4ADE80] transition">Özel Sipariş</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="dino-toggle-btn"
+                class="pill-badge inline-flex items-center gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap"
+                title="Dinozor imlecini aç/kapat">
+          <span>🦖</span>
+          <span id="dino-toggle-label">Dino İmleç: Açık</span>
+        </button>
+        <a href="#magazalar" class="btn-primary text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
+          Mağazaya Git
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="border-b-[3px] border-[#22C55E]" style="background: radial-gradient(circle at 80% 24%, rgba(34, 197, 94, 0.16), transparent 48%);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="pill-badge inline-flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm">
+              <span>✨</span>
+              <span>4 Renkli Solid-Block Baskı & UV Reçine</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.1] text-[#ECFDF5]">
+              Hayalindeki <span style="color: #4ADE80;">3D Baskıları</span> Gerçeğe Dönüştür
+            </h1>
+
+            <p class="text-base sm:text-lg font-medium text-[#A7F3D0] leading-relaxed max-w-xl">
+              Anahtarlıklar, anime charm’ları ve cosplay prop tasarımları İzmir atölyemizden özenle hazırlanıp kapına gelsin.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#koleksiyonlar" class="btn-primary px-5 py-3 text-sm sm:text-base">
+                Koleksiyonları Gör →
+              </a>
+              <a href="https://dolap.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
+                Dolap (@dinocraft)
+              </a>
+              <a href="https://shopier.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
+                Shopier
+              </a>
+              <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm sm:text-base">
+                Gardrops
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="surface-card p-6 sm:p-8 relative">
+              <div class="pill-badge absolute -top-3.5 right-5 px-3.5 py-1 text-xs rotate-3" style="background-color: #22C55E; color: #052E16; border-color: #ECFDF5; box-shadow: 3px 3px 0 #050C08;">
+                İzmir Atölyesi ✦
+              </div>
+
+              <div class="rounded-2xl border-[2.5px] border-[#4ADE80] p-6 flex flex-col items-center justify-center" style="background-color: var(--bg-card-inner);">
+                <svg viewBox="0 0 220 200" class="w-52 sm:w-60 h-auto float-soft" fill="none" aria-label="Dino Craft Chibi T-Rex Maskotu">
+                  <ellipse cx="112" cy="182" rx="54" ry="8" fill="#000000" opacity="0.45"/>
+                  <g class="mascot-tail">
+                    <path d="M96 146 C64 150, 42 138, 34 122 C44 124, 56 126, 70 124 C84 122, 92 126, 98 134 Z"
+                          fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  </g>
+                  <path d="M96 90 L86 84 L96 76" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 110 L82 104 L94 96" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M94 128 L83 123 L95 116" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <rect x="92" y="148" width="22" height="30" rx="10" fill="#22C55E" stroke="#052E16" stroke-width="5"/>
+                  <rect x="122" y="148" width="22" height="30" rx="10" fill="#22C55E" stroke="#052E16" stroke-width="5"/>
+                  <path d="M98 176 L98 171 M106 176 L106 171 M128 176 L128 171 M136 176 L136 171" stroke="#ECFDF5" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M90 100 C88 136, 98 160, 124 160 C150 160, 158 138, 152 102 Z"
+                        fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="133" cy="134" rx="18" ry="22" fill="#DCFCE7" stroke="#052E16" stroke-width="3.5"/>
+                  <path d="M148 118 L166 112" stroke="#052E16" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M148 118 L166 112" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="170" cy="122" r="7" fill="none" stroke="#ECFDF5" stroke-width="3.5"/>
+                  <rect x="163" y="131" width="14" height="18" rx="5" fill="#22C55E" stroke="#ECFDF5" stroke-width="3"/>
+                  <circle cx="172" cy="138" r="2" fill="#ECFDF5"/>
+                  <path d="M84 68 C84 36, 114 22, 148 26 C174 29, 186 46, 184 66 C182 86, 162 94, 134 94 C102 94, 84 86, 84 68 Z"
+                        fill="#22C55E" stroke="#052E16" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M108 29 L104 16 L118 25" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M128 25 L127 12 L139 24" fill="#15803D" stroke="#052E16" stroke-width="4" stroke-linejoin="round"/>
+                  <g class="mascot-eye">
+                    <circle cx="136" cy="54" r="10" fill="#FFFFFF" stroke="#052E16" stroke-width="3.5"/>
+                    <circle cx="139" cy="54" r="4.8" fill="#052E16"/>
+                    <circle cx="136" cy="51" r="2" fill="#FFFFFF"/>
+                  </g>
+                  <ellipse cx="122" cy="68" rx="6" ry="3.5" fill="#86EFAC"/>
+                  <path d="M150 74 Q166 78 176 68" stroke="#052E16" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <circle cx="169" cy="52" r="2.2" fill="#052E16"/>
+                </svg>
+
+                <div class="mt-3 text-center">
+                  <div class="brand-font font-bold text-lg text-[#ECFDF5]">Chibi T-Rex Maskot</div>
+                  <div class="text-xs font-bold text-[#86EFAC] mt-0.5">4 Renk • Kalın Kontur • CHOMP! İmleç</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksiyonlar" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="pill-badge inline-block text-xs px-3 py-1 mb-3">Koleksiyonlar</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#ECFDF5]">Öne Çıkan Evrenler</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] mt-2">
+            Her evrenin kendi temasına göre tasarlanmış tıklama alanıyla doğrudan koleksiyon sayfasına geç.
+          </p>
+        </div>
+        <span class="text-xs font-bold text-[#ECFDF5] uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#14532D] border-2 border-[#4ADE80]">3 Aktif Koleksiyon</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- ONE PIECE -->
+        <a href="one-piece.html" class="collection-card fandom-card fandom-onepiece p-6 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#1C1917] border-2 border-[#FEF08A]">
+                🏴‍☠️ Grand Line
+              </span>
+              <span class="text-[11px] font-bold text-[#FDE047]/90">one-piece.html</span>
+            </div>
+
+            <div class="fandom-emblem-box aspect-[4/3] flex flex-col items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 160 120" class="w-36 h-auto drop-shadow-[0_6px_0_rgba(0,0,0,0.65)]" fill="none" aria-hidden="true">
+                <!-- Arka Altın Pusula Yıldızı -->
+                <polygon points="80,8 88,30 112,30 92,44 100,66 80,52 60,66 68,44 48,30 72,30" fill="#EAB308" opacity="0.28"/>
+                <!-- Çapraz Kemikler -->
+                <path d="M24 94 L136 42" stroke="#FEF9C3" stroke-width="11" stroke-linecap="round"/>
+                <path d="M24 94 L136 42" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+                <path d="M136 94 L24 42" stroke="#FEF9C3" stroke-width="11" stroke-linecap="round"/>
+                <path d="M136 94 L24 42" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+                <!-- Hasır Şapka -->
+                <ellipse cx="80" cy="78" rx="64" ry="18" fill="#FACC15" stroke="#1C1917" stroke-width="4.5"/>
+                <path d="M36 74 C36 32, 124 32, 124 74 Z" fill="#FDE047" stroke="#1C1917" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M37 60 Q80 71 123 60 L124 74 Q80 84 36 74 Z" fill="#EF4444" stroke="#1C1917" stroke-width="3.5"/>
+              </svg>
+              <span class="mt-1 text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#FDE047]">WANTED • 4 RENK</span>
+            </div>
+
+            <h3 class="text-2xl font-bold tracking-tight text-[#FEF9C3]">One Piece</h3>
+            <p class="text-sm font-medium text-[#FDE68A]/90 mt-2 leading-relaxed">
+              Hasır Şapka tayfasından kalın konturlu anahtarlık, charm ve UV reçine kaplı figür detayları.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6">
+            <div class="fandom-cta">
+              <span class="flex items-center gap-2">
+                <span>⚓</span>
+                <span>Tayfa Koleksiyonuna Gir</span>
+              </span>
+              <span class="transition-transform group-hover:translate-x-1.5">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- DOCTOR WHO -->
+        <a href="doctor-who.html" class="collection-card fandom-card fandom-doctorwho p-6 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#38BDF8] text-[#082F49] border-2 border-[#BAE6FD]">
+                🌀 Time Lord
+              </span>
+              <span class="text-[11px] font-bold text-[#7DD3FC]/90">doctor-who.html</span>
+            </div>
+
+            <div class="fandom-emblem-box aspect-[4/3] flex flex-col items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 160 120" class="w-36 h-auto drop-shadow-[0_6px_0_rgba(0,0,0,0.65)]" fill="none" aria-hidden="true">
+                <!-- Zaman Halkaları -->
+                <ellipse cx="80" cy="64" rx="62" ry="20" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.65"/>
+                <!-- TARDIS Kabini -->
+                <rect x="73" y="8" width="14" height="9" rx="2" fill="#E0F2FE" stroke="#082F49" stroke-width="3" class="tardis-beacon"/>
+                <rect x="48" y="17" width="64" height="13" fill="#0284C7" stroke="#082F49" stroke-width="3.5"/>
+                <text x="80" y="26.5" text-anchor="middle" fill="#F0F9FF" font-size="6.8" font-weight="800" font-family="Space Grotesk, sans-serif">POLICE BOX</text>
+                <rect x="44" y="30" width="72" height="74" rx="3" fill="#2563EB" stroke="#082F49" stroke-width="4"/>
+                <rect x="53" y="39" width="20" height="22" fill="#E0F2FE" stroke="#082F49" stroke-width="3"/>
+                <rect x="87" y="39" width="20" height="22" fill="#E0F2FE" stroke="#082F49" stroke-width="3"/>
+                <rect x="53" y="68" width="20" height="26" fill="#1D4ED8" stroke="#082F49" stroke-width="3"/>
+                <rect x="87" y="68" width="20" height="26" fill="#1D4ED8" stroke="#082F49" stroke-width="3"/>
+                <line x1="80" y1="30" x2="80" y2="104" stroke="#082F49" stroke-width="3.5"/>
+              </svg>
+              <span class="mt-1 text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#7DD3FC]">TARDIS • 10TH & 11TH</span>
+            </div>
+
+            <h3 class="text-2xl font-bold tracking-tight text-[#E0F2FE]">Doctor Who</h3>
+            <p class="text-sm font-medium text-[#BAE6FD]/90 mt-2 leading-relaxed">
+              Zaman ve uzayda yolculuk temalı 10. ve 11. Doktor, Cybermen ve özel charm serisi.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6">
+            <div class="fandom-cta">
+              <span class="flex items-center gap-2">
+                <span>🟦</span>
+                <span>TARDIS’e Atla</span>
+              </span>
+              <span class="transition-transform group-hover:translate-x-1.5">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- HAZBIN HOTEL -->
+        <a href="hazbin-hotel.html" class="collection-card fandom-card fandom-hazbin p-6 flex flex-col justify-between group">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FB7185] text-[#2A0612] border-2 border-[#FECDD3]">
+                📻 Radio Demon
+              </span>
+              <span class="text-[11px] font-bold text-[#FDA4AF]/90">hazbin-hotel.html</span>
+            </div>
+
+            <div class="fandom-emblem-box aspect-[4/3] flex flex-col items-center justify-center p-4 mb-5">
+              <svg viewBox="0 0 160 120" class="w-36 h-auto drop-shadow-[0_6px_0_rgba(0,0,0,0.65)]" fill="none" aria-hidden="true">
+                <!-- Radyo Dalgaları -->
+                <path d="M36 38 A48 48 0 0 1 36 88" stroke="#FB7185" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+                <path d="M124 38 A48 48 0 0 0 124 88" stroke="#FB7185" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+                <!-- Vintage Mikrofon -->
+                <rect x="58" y="14" width="44" height="58" rx="22" fill="#E11D48" stroke="#FFE4E6" stroke-width="3.5"/>
+                <line x1="62" y1="34" x2="98" y2="34" stroke="#FFE4E6" stroke-width="3"/>
+                <line x1="62" y1="45" x2="98" y2="45" stroke="#FFE4E6" stroke-width="3"/>
+                <line x1="62" y1="56" x2="98" y2="56" stroke="#FFE4E6" stroke-width="3"/>
+                <path d="M44 54 C44 82, 116 82, 116 54" stroke="#FDA4AF" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="80" y1="78" x2="80" y2="102" stroke="#FFE4E6" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="54" y="99" width="52" height="10" rx="5" fill="#FB7185" stroke="#FFE4E6" stroke-width="3"/>
+              </svg>
+              <span class="mt-1 text-[11px] font-extrabold tracking-[0.18em] uppercase text-[#FDA4AF]">ON AIR • ALASTOR</span>
+            </div>
+
+            <h3 class="text-2xl font-bold tracking-tight text-[#FFE4E6]">Hazbin Hotel</h3>
+            <p class="text-sm font-medium text-[#FECDD3]/90 mt-2 leading-relaxed">
+              Alastor ve sevilen karakterlerden kalın hatlı, parlak UV reçine kaplı anahtarlıklar.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6">
+            <div class="fandom-cta">
+              <span class="flex items-center gap-2">
+                <span>🎙️</span>
+                <span>Yayını Aç</span>
+              </span>
+              <span class="transition-transform group-hover:translate-x-1.5">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="magazalar" class="border-y-[3px] border-[#22C55E]" style="background-color: rgba(11, 25, 18, 0.78); backdrop-filter: blur(2px);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="pill-badge inline-block text-xs px-3 py-1 mb-3">Satış & Sosyal</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#ECFDF5]">Mağazalar & Sosyal Medya</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] mt-2">
+            Sipariş vermek veya yeni baskıları takip etmek için aşağıdaki kanallardan bize ulaşabilirsin.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Instagram</div>
+              <div class="text-xs font-bold text-[#86EFAC]">@dinocraft</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://shopier.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Shopier</div>
+              <div class="text-xs font-bold text-[#86EFAC]">Güvenli Kartla Ödeme</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://dolap.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Dolap</div>
+              <div class="text-xs font-bold text-[#86EFAC]">@dinocraft</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+
+          <a href="https://gardrops.com" target="_blank" rel="noopener noreferrer"
+             class="store-card surface-card p-5 flex items-center justify-between gap-3 group">
+            <div>
+              <div class="brand-font font-bold text-lg text-[#ECFDF5]">Gardrops</div>
+              <div class="text-xs font-bold text-[#86EFAC]">Hızlı Kargo Fırsatı</div>
+            </div>
+            <span class="w-9 h-9 rounded-xl border-2 border-[#4ADE80] flex items-center justify-center font-bold text-[#052E16] transition-transform group-hover:translate-x-0.5" style="background-color: #22C55E;">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozel-siparis" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="pill-badge inline-block text-xs px-3 py-1">Özel Sipariş</span>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#ECFDF5]">İstediğin Karakteri Birlikte Üretelim</h2>
+          <p class="text-sm sm:text-base font-medium text-[#A7F3D0] leading-relaxed">
+            Listede olmayan bir anime, oyun karakteri veya cosplay prop fikrin mi var? İzmir atölyemizde <strong class="text-[#ECFDF5]">4 renkli solid-block 3D baskı</strong> ve <strong class="text-[#ECFDF5]">UV reçine</strong> kaplamayla kişiye özel üretim yapıyoruz.
+          </p>
+          <div class="surface-card p-4 text-sm space-y-1.5">
+            <div class="font-bold text-[#4ADE80]">Üretim Notları</div>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• 0.4 mm nozzle ile net, kalın hatlı detaylar</p>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• Maksimum 4 düz renk (gölgesiz canlı görünüm)</p>
+            <p class="text-[#ECFDF5] font-medium text-xs sm:text-sm">• İzmir’den korumalı paketleme ile hızlı kargo</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="surface-card p-6 sm:p-8">
+            <form id="custom-order-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="order-name" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Adınız / Kullanıcı Adınız</label>
+                  <input id="order-name" type="text" required placeholder="Örn: Deniz / @deniz_cosplay"
+                         class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]" />
+                </div>
+                <div>
+                  <label for="order-contact" class="block text-xs font-bold text-[#86EFAC] mb-1.5">İletişim (IG / E-posta)</label>
+                  <input id="order-contact" type="text" required placeholder="@kullaniciadi veya e-posta"
+                         class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="order-type" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Ürün Tipi</label>
+                <select id="order-type"
+                        class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]">
+                  <option>Anahtarlık & Charm (5x5 cm)</option>
+                  <option>Cosplay Prop / Aksesuar</option>
+                  <option>Özel Seri / Set</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="order-details" class="block text-xs font-bold text-[#86EFAC] mb-1.5">Karakter / Prop / Renk Detayı</label>
+                <textarea id="order-details" rows="3" required placeholder="İstediğiniz karakter, renk tercihleri ve varsa ölçü notu..."
+                          class="w-full px-4 py-2.5 rounded-xl border-[2px] border-[#4ADE80] bg-[#0B1912] text-[#ECFDF5] placeholder-[#6EE7B7]/60 text-sm font-medium resize-none focus:outline-none focus:ring-2 focus:ring-[#22C55E]"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3 text-sm sm:text-base">
+                Özel Sipariş Talebi Gönder
+              </button>
+              <p class="text-[11px] font-medium text-center text-[#86EFAC]">
+                * GitHub Pages statik önizleme formudur; gönderim anında ekranda onay bildirimi gösterir.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-[3px] border-[#22C55E] py-8 px-4 sm:px-6" style="background-color: rgba(9, 21, 15, 0.96);">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#86EFAC]">
+      <div class="flex items-center gap-2">
+        <span class="brand-font font-bold text-base text-[#ECFDF5]">Dino Craft</span>
+        <span>•</span>
+        <span>İzmir, Türkiye</span>
+      </div>
+      <div>© 2026 Dino Craft — Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl p-4 border-[2.5px] border-[#4ADE80] animate-fade-up"
+       style="background-color: #12261C; box-shadow: 5px 5px 0 #050C08;" role="status" aria-live="polite">
+    <div class="flex items-start gap-3">
+      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border-2 border-[#ECFDF5]"
+            style="background-color: var(--accent); color: #052E16;">✓</span>
+      <div>
+        <div class="font-bold text-sm text-[#ECFDF5]">Talebiniz Alındı!</div>
+        <p class="text-xs font-medium text-[#A7F3D0] mt-0.5" id="toast-message"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('custom-order-form');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    let toastTimer;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('order-name').value.trim();
+      const type = document.getElementById('order-type').value;
+      toastMsg.textContent = `Teşekkürler ${name}! "${type}" talebiniz önizleme modunda kaydedildi.`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 4200);
+      form.reset();
+    });
+
+    const isTouchDevice = ('ontouchstart' in window) && (navigator.maxTouchPoints > 0);
+    const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isTouchDevice;
+    const dinoCursor = document.getElementById('dino-cursor');
+    const dinoToggleBtn = document.getElementById('dino-toggle-btn');
+    const dinoToggleLabel = document.getElementById('dino-toggle-label');
+
+    let dinoEnabled = isDesktopPointer;
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let dinoX = mouseX;
+    let dinoY = mouseY;
+
+    if (!isDesktopPointer) {
+      document.body.classList.remove('dino-cursor-active');
+      dinoCursor.style.display = 'none';
+      dinoToggleBtn.style.display = 'none';
+    }
+
+    dinoToggleBtn.addEventListener('click', () => {
+      if (!isDesktopPointer) return;
+      dinoEnabled = !dinoEnabled;
+      document.body.classList.toggle('dino-cursor-active', dinoEnabled);
+      dinoToggleLabel.textContent = dinoEnabled ? 'Dino İmleç: Açık' : 'Dino İmleç: Kapalı';
+    });
+
+    if (isDesktopPointer) {
+      document.addEventListener('mousemove', (e) => {
+        if (e.clientX < mouseX - 1.5) dinoCursor.classList.add('is-flipped');
+        else if (e.clientX > mouseX + 1.5) dinoCursor.classList.remove('is-flipped');
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animateDino() {
+        dinoX += (mouseX - dinoX) * 0.22;
+        dinoY += (mouseY - dinoY) * 0.22;
+        dinoCursor.style.left = `${dinoX}px`;
+        dinoCursor.style.top = `${dinoY}px`;
+        requestAnimationFrame(animateDino);
+      }
+      animateDino();
+
+      const interactiveSelector = 'a, button, input, select, textarea, .collection-card, .store-card';
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(interactiveSelector)) dinoCursor.classList.add('is-hovering');
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest(interactiveSelector)) dinoCursor.classList.remove('is-hovering');
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (!dinoEnabled) return;
+        dinoCursor.classList.add('is-clicking');
+        spawnChompBurst(e.clientX, e.clientY);
+        setTimeout(() => dinoCursor.classList.remove('is-clicking'), 180);
+      });
+    }
+
+    function spawnChompBurst(x, y) {
+      const colors = ['#22C55E', '#86EFAC', '#ECFDF5'];
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('span');
+        p.className = 'dino-particle';
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.5;
+        const dist = 26 + Math.random() * 32;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 240}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 620);
+      }
+
+      const words = ['CHOMP!', 'SNAP!', 'RAWR!'];
+      const label = document.createElement('span');
+      label.className = 'chomp-text';
+      label.textContent = words[Math.floor(Math.random() * words.length)];
+      label.style.left = `${x}px`;
+      label.style.top = `${y - 12}px`;
+      document.body.appendChild(label);
+      setTimeout(() => label.remove(), 680);
+    }
+  </script>
+</body>
+</html>
